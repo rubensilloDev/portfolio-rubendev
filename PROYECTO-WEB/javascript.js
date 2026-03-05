@@ -111,3 +111,20 @@ logoHamburguesa.addEventListener('click', () => {
     logoHamburguesaCerrado.classList.add('menu-hamburguesa-cerrado-aparecer')
 
 })
+
+
+// CARRUSEL DE TESTIMONIOS
+const carruselTestimonios = document.querySelector('.carrusel-testimonios')
+const botonesCarrusel = document.querySelectorAll('.carrusel-btn')
+let indiceActual = 0
+const totalSlides = document.querySelectorAll('.img-cambiosFisicos').length
+
+botonesCarrusel[0].addEventListener('click', () => {
+    indiceActual = indiceActual === 0 ? totalSlides - 1 : indiceActual - 1
+    carruselTestimonios.style.transform = `translateX(-${indiceActual * 100}%)`
+})
+
+botonesCarrusel[1].addEventListener('click', () => {
+    indiceActual = indiceActual === totalSlides - 1 ? 0 : indiceActual + 1
+    carruselTestimonios.style.transform = `translateX(-${indiceActual * 100}%)`
+})
