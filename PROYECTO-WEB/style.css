@@ -765,11 +765,8 @@ a {
 }
 
 .img-cambiosFisicos {
-    width: 100%;
-    max-width: 100%;
-    display: block;
-    height: auto;
-    overflow: hidden;
+    min-width: 100%;
+    flex-shrink: 0;
 }
 
 /* estilos a los botones del carrusel*/
