@@ -1,0 +1,1252 @@
+/*Links de las fuentes*/
+
+/*Monserrat*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/*Inter*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+:root {
+    --color-principal: #121212;
+    --color-fondo-hero: #1e1e1e;
+    --color-menu: rgb(18, 18, 18, 0.5);
+    --color-texto: #ffffff;
+    --color-texto-gris: #cecece;
+    --acento-amarillo: #f2ff00;
+    --sombra-neon-amarilla:
+        0 0 10px var(--acento-amarillo),
+        0 0 25px var(--acento-amarillo),
+        0 0 50px var(--acento-amarillo);
+
+    --fuente-titulos: 'Montserrat', sans-serif;
+    --fuente-textos: 'Inter', sans-serif;
+
+    --texto-base: 1rem;
+    --texto-h1: 4.5rem;
+    --texto-h2: 3.3rem;
+    --texto-h3: 1.75rem;
+    --texto-p: 1.2rem;
+    --texto-pequeno: 0.875rem;
+
+
+    /* Móvil */
+    --texto-base-movil: 1rem;
+    --texto-h1-movil: 2.3rem;
+    --texto-h2-movil: 2rem;
+    --texto-h3-movil: 1.05rem;
+    --texto-p-movil: 0.8rem;
+    --texto-pequeno-movil: 0.875rem;
+}
+
+
+/* Reseteo */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos generales de la web*/
+body {
+    font-family: sans-serif;
+    color: white;
+    background-color: var(--color-principal);
+}
+
+/* estilos a todos los h1 */
+h1 {
+    font-family: 'Montserrat';
+}
+
+/* estilos a todos los titulos de las secciones */
+.titulos-secciones {
+    font-size: var(--texto-h2);
+}
+
+/* estilos a todos los parrafos-introductorios */
+.parrafos-introductorios {
+    margin-top: 1%;
+    font-size: var(--texto-p);
+    color: var(--color-texto-gris);
+}
+
+/* Estilos a todos los h3 que van antes del titulo de cada sección*/ 
+.encabezados  {
+    text-transform: uppercase;
+    color: var(--acento-amarillo);
+    margin-bottom: 0.5%;
+    font-size: var(--texto-p);
+}
+
+/* estilos a todos los p */
+p {
+    font-family: 'Inter';
+}
+
+/* estilos a todos los enlaces */
+a {
+    text-decoration: none;
+}
+
+
+/* Maquetación general */
+.contenido-index {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* Estilos al nav*/
+
+/* estilos al menu hamburguesa */
+.svg-menu-hamburguesa {
+    display: none; /* en la versión escritorio no quiero que se vea */
+}
+
+.svg-menu-hamburguesa-cerrar {
+    display: none;
+}
+
+/* Estilos a la imagen del logo del menu*/
+.logo {
+    display: inline-block;
+    width: 130px;
+    height: 80px;
+    clip-path: circle(37.7% at 49% 51%);
+    /* forma de circulo */
+
+}
+
+.logo:hover {
+    transition: 0.5s;
+    transform: scale(1.2);
+    /* le hacemos que crezca */
+    transition-duration: 0.5s;
+    /* la duración del transform*/
+}
+
+
+.container-menu {
+    position: sticky;
+    /* lo ponemos que este pegajoso */
+    top: 0;
+    /* lo ponemos anclado arriba del todo de la web*/
+    z-index: 1000;
+    /* y lo ponemos para que este siempre por encima de los demas elementos*/
+    border-radius: 20px;
+}
+
+.menu {
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    /* alineación vertical */
+    backdrop-filter: blur(15px);
+    /* le damos el efecto borroso*/
+    border-radius: 0px 0 25px 25px;
+    /* radio del borde de la esquina izq y derecha*/
+    border-bottom: solid var(--acento-amarillo) 0.5px;
+    animation: aparecerArriba 1.5s ease;
+
+}
+
+/* Animacion de entrada para el texto del hero */
+@keyframes aparecerArriba {
+    from {
+        opacity: 0;
+        transform: translateY(-120px);
+        /* definimos que su posicion inicial sea con la opcidad 0 y desde -150px en el eje x (horizontal)*/
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+        /* definimos que su posicion final es con la opcidad 1 y eje x 0 */
+    }
+}
+
+/* Estilos a la lista del menu*/
+.menu ul {
+    font-size: 1.35rem;
+    list-style-type: none;
+    display: flex;
+    gap: 60px;
+}
+
+/* Estilos a cada uno de los elementos de la lista anterior*/
+.menu ul li {
+    border: solid 1px var(--acento-amarillo);
+    padding: 13px 17px;
+    border-radius: 20px;
+    transition: all 0.3s linear;
+}
+
+.boton-importante {
+    background-color: var(--acento-amarillo);
+}
+
+/* estilos al pasar el cursor al los elementos del menu */
+.menu ul li:hover {
+    transition: 0.5s;
+    transform: scale(1.2);
+    /* le hacemos que crezca */
+    transition-duration: 0.3s;
+    /* la duración del transform*/
+}
+
+/* Estilos para el li en el que el usuario se encuentre en dicha página*/
+.activo {
+    color: rgb(219, 219, 219) !important;
+    text-decoration: underline !important;
+}
+
+/* Estilos a los enlaces del menu */
+.pag-inicio, .pag-servicios {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.pag-formulario {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Estilos al la seccion hero*/
+.hero {
+    margin: -10px;
+    background-color: #1e1e1e;
+    background: linear-gradient(135deg, #1e1e1e 60%, black 100%);
+    height: 100vh;
+    padding: 30px 10px 80px 0px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    place-items: center;
+    clip-path: polygon(50% 0%, 100% 0, 100% 35%, 100% 90%, 87% 93%, 51% 100%, 19% 95%, 0 92%, 0% 35%, 0 0);
+
+}
+
+/* Animacion de entrada para el texto del hero */
+@keyframes aparecerIzquierda {
+    from {
+        opacity: 0;
+        transform: translateX(-150px);
+        /* definimos que su posicion inicial sea con la opcidad 0 y desde -150px en el eje x (horizontal)*/
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0px);
+        /* definimos que su posicion final es con la opcidad 1 y eje x 0 */
+    }
+}
+
+/* Estilos a todos los textos de la sección hero*/
+.texto-hero {
+    width: 80%;
+    height: auto;
+    animation: aparecerIzquierda 2s ease;
+    /* duración de la animación definida antes */
+}
+
+
+/* Estilos al h1 de la sección hero */
+.texto-hero h1 {
+    font-size: var(--texto-h1);
+    margin-bottom: 30px;
+}
+
+/* Estilos al parrafo de la sección hero */
+.texto-hero p {
+    font-size: 1.8rem;
+
+}
+
+/* estilos al boton del hero */
+.container-btn-hero {
+    margin: 5% auto;
+    background-color: red;
+    transition: 0.5s all linear;
+    display: inline-block;
+}
+
+.container-btn-hero:hover {
+    transform: scale(1.2);
+    transition: 0.5s;
+}
+
+.btn-hero {
+    box-shadow: var(--sombra-neon-amarilla);
+    background-color: var(--acento-amarillo);
+    border-radius: 20px;
+    padding: 15px 25px;
+    color: black;
+    font-family: var(--fuente-textos);
+    font-weight: bold;
+    font-size: var(--texto-p);
+    margin-top: 50px;
+}
+
+/* Estilos a las palabras que quiero que se destaquen */
+.resaltado {
+    color: var(--acento-amarillo);
+    font-weight: bold;
+}
+
+/* Estilos a las palabras "Team Rubén" */
+.team {
+    color: var(--acento-amarillo);
+    font-weight: bold;
+}
+
+@keyframes aparecerDerecha {
+    from {
+        opacity: 0;
+        transform: translateX(150px);
+        /* definimos que su posicion inicial sea con la opcidad 0 y desde 150px en el eje x (horizontal)*/
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0px);
+        /* definimos que su posicion final es con la opcidad 1 y eje x 0 */
+    }
+}
+
+.hero img {
+    border-radius: 20px;
+    box-shadow: 7px 5px 20px 3px var(--acento-amarillo);
+    transition: all 0.5s ease;
+    /* le ponemos una transición para cuando se deje de pasar el cursor*/
+    animation: aparecerDerecha 2s ease;
+}
+
+/* stilos al pasar el cursor por la imagen*/
+.hero img:hover {
+    transform: scale(1.03);
+    /* hacemos que crezca */
+}
+
+/* Estilos a la seccion 1*/
+.section1 {
+    margin-top: 5%;
+    text-align: center;
+}
+
+.titulo-section1 {
+    color: white;
+    text-align: center;
+}
+
+/* Estilos al contenedor de las tarjetas */
+.tarjetas {
+    width: 80%;
+    max-width: 1500px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: auto;
+    margin: 5% auto;
+}
+
+/* Estilos a todas las tarjetas */
+.tarjeta {
+    background: linear-gradient(150deg, white 85%, rgba(0, 0, 0, 0) 100%);
+    padding: 30px 25px;
+    margin: 0 auto;
+    /* centramos las tarjetas*/
+    width: 80%;
+    color: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* justificación vertical */
+    align-items: center;
+    /* centramos horizontalmente */
+    gap: 20px;
+    border-radius: 30px;
+    transition: all 1s ease;
+}
+
+
+.tarjeta:hover {
+    background: linear-gradient(150deg, white 80%, rgba(0, 0, 0, 0) 100%);
+    transform: scale(1.1);
+    transition: 1s;
+}
+
+.tarjeta h3 {
+    font-size: var(--texto-h3);
+    font-family: var(--fuente-titulos);
+    text-align: center;
+}
+
+.tarjeta p {
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+
+/* Estilos a las seccion 2*/
+
+.section2 {
+    background-color: var(--color-fondo-hero);
+    width: 100%;
+    padding: 5% 0 ;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+/* Estilos al h2 de la seccion 2*/
+.titulo-section2 {
+    text-align: center;
+}
+
+
+.planes {
+    margin-top: 3.5%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 50px;
+    width: 90%;
+}
+
+.planes div {
+    background-color: var(--color-fondo-hero);
+    padding: 40px 20px;
+    border: solid 1px grey;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: auto;
+    transition: 1s all ease;
+    /* transición para cuando se deje de pasar el cursor*/
+}
+
+
+/* estilos al pasar el cursor a los div de los planes*/
+.planes div:hover {
+    transform: scale(1.06);
+    /* para que crezca */
+    box-shadow: var(--acento-amarillo) 0px 0px 10px 8px;
+    /* sombra amarilla */
+    transition: 1s;
+    /* duracion de lo que hemos puesto anteriormente*/
+}
+
+/* estilos a los h3 de todas los div */
+.planes div h3 {
+    text-transform: uppercase;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-family: var(--texto-h3);
+}
+
+/* estilos a los h4 de todas los div */
+.planes div h4 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+/* estilos al precio de todas los div */
+.precio {
+    font-size: 3.5rem;
+    color: var(--acento-amarillo);
+    /* sombras modo neon */
+    text-shadow:
+        0 0 2px var(--acento-amarillo),
+        /* primera capa */
+        0 0 5px var(--acento-amarillo),
+        /* segunda capa */
+        0 0 10px var(--acento-amarillo);
+    /* tercera capa */
+}
+
+.planes hr {
+    border: solid 2px grey;
+    width: 70%;
+    margin: 0 auto;
+    margin-bottom: 15px;
+}
+
+.planes div ul {
+    font-size: var(--texto-p);
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.planes div ul li {
+    color: rgb(220, 220, 220);
+    font-family: var(--fuente-textos);
+    font-size: var(--texto-p);
+    margin: 15px auto;
+}
+
+/* estilos a los botones de los planes*/
+.btn-planes {
+    width: 80%;
+    margin: 10px auto;
+    padding: 15px 20px;
+    background-color: transparent;
+    font-weight: bold;
+    color: white;
+    font-size: 1.3rem;
+    border: solid 1px var(--acento-amarillo);
+    border-radius: 20px;
+    transition: 0.5s all linear;
+    /* animacion para cuando se deje de pasar el raton, y la ponemso que sea lineal durante la animación */
+    cursor: pointer;
+}
+
+/* estilos al pasar el cursor en los botones */
+.btn-planes:hover {
+    background-color: var(--acento-amarillo);
+    color: black;
+    transform: scale(1.05) rotate(-2deg);
+    /* le ponemos que crezca un poco y que rote un poco hacia la izquierda*/
+    transition: 0.3s;
+}
+
+
+/* estilos a la sección 3*/
+
+.section3 {
+    text-align: center;
+}
+
+.section3 img {
+    width: 500px;
+    height: 450px;
+    max-width: 100%;
+    border-radius: 25px;
+}
+
+.section3 h3 {
+
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.section3 hr {
+    width: 55%;
+    border: solid 2px gray;
+    margin-bottom: 20px;
+}
+
+.section3-div1 {
+    background-color: #1e1e1e;
+    width: 75%;
+    margin: 30px auto;
+    display: flex;
+    justify-content: space-around;
+    flex-basis: 40%;
+    align-items: center;
+    border: solid 1px var(--acento-amarillo);
+    padding: 15px 20px;
+    border-radius: 20px;
+}
+
+.section3-div1 hr {
+    margin-left: auto;
+    /* alineamos el separador a la derecha */
+    margin-right: 0;
+    /* alineamos el separador a la derecha */
+}
+
+.section3-div1-texto {
+    margin-right: 15px;
+    text-align: center;
+    width: 50%;
+}
+
+
+.section3-div1-texto h3 {
+    text-align: right;
+    font-size: 2.2rem;
+}
+
+.section3-div1-texto p {
+    font-size: 1.5rem;
+    text-align: right;
+    width: auto;
+}
+
+.section3-div1 button:hover {
+    background-color: var(--acento-amarillo);
+    color: black;
+    transform: scale(1.05) rotate(-2deg);
+    /* le ponemos que crezca un poco y que rote un poco hacia la izquierda*/
+    transition: 0.3s;
+}
+
+/* estilos al contenedor del boton */
+.section3-button {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+/* Estilos al el contenedor de los Cursos */
+
+/*
+.section3-div2 div {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+}
+*/
+
+
+/* Estilos a los cursos 1 y 3*/
+.curso1, .curso3 {
+    background-color: #1e1e1e;
+    width: 75%;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-around;
+    flex-basis: 40%;
+    align-items: center;
+    border: solid 1px var(--acento-amarillo);
+    padding: 15px 20px;
+    border-radius: 20px;
+}
+
+/* Estilos a los textos de los cursos 1 y 3*/
+.curso1-texto, .curso3-texto {
+    margin-right: 15px;
+    text-align: center;
+    width: 50%;
+}
+
+.curso1-texto h3, .curso3-texto h3 {
+    text-align: left;
+    font-size: 2.2rem;
+}
+
+.curso1-texto hr, .curso3-texto hr {
+    margin-left: 0;
+    /* alineamos el separador a la derecha */
+    margin-right: auto;
+    /* alineamos el separador a la derecha */
+}
+
+.curso1-texto p,
+.curso3-texto p {
+    font-size: 1.5rem;
+    text-align: left;
+    width: auto;
+}
+
+/* Estilos al curso 2*/
+.curso2 {
+    background-color: #1e1e1e;
+    width: 75%;
+    margin: 30px auto;
+    display: flex;
+    justify-content: space-around;
+    flex-basis: 40%;
+    align-items: center;
+    border: solid 1px var(--acento-amarillo);
+    padding: 15px 20px;
+    border-radius: 20px;
+}
+
+.curso2-texto {
+    margin-right: 15px;
+    text-align: center;
+    width: 50%;
+}
+
+.curso2-texto h3 {
+    text-align: right;
+    font-size: 2.2rem;
+}
+
+.curso2-texto hr {
+    margin-left: auto;
+    /* alineamos el separador a la derecha */
+    margin-right: 0;
+    /* alineamos el separador a la derecha */
+}
+
+.curso2-texto p {
+    font-size: 1.5rem;
+    text-align: right;
+    width: auto;
+}
+
+/* Estilos al botón del curso 2*/
+.button-curso2 {
+    margin-top: 25px;
+    display: flex;
+    justify-content: end;
+}
+
+.btn-servicios {
+    width: 40%;
+    text-align: center;
+    padding: 15px 20px;
+    background-color: transparent;
+    font-weight: bold;
+    color: white;
+    font-size: 1.3rem;
+    border: solid 1px var(--acento-amarillo);
+    border-radius: 20px;
+    transition: 0.3s all linear;
+    /* animacion para cuando se deje de pasar el raton, y la ponemso que sea lineal durante la animación */
+    cursor: pointer;
+}
+
+
+
+.btn-servicios:hover {
+    background-color: var(--acento-amarillo);
+    color: black;
+    transform: scale(1.05) rotate(-2deg);
+    /* le ponemos que crezca un poco y que rote un poco hacia la izquierda*/
+    transition: 0.3s;
+}
+
+
+.button-curso3,
+.button-curso1 {
+    margin-top: 25px;
+    display: flex;
+}
+
+
+/* Estilos a todos los enlaces de los cursos y del apartado "Lo que ofrezco"*/
+.section3-button a,
+.button-curso1 a,
+.button-curso2 a,
+.button-curso3 a {
+    color: white;
+    transition: 0.3s all linear;
+}
+
+.section3-button a:hover,
+.button-curso1 a:hover,
+.button-curso2 a:hover,
+.button-curso3 a:hover {
+    color: black;
+    transition: 0.3s;
+}
+
+
+/* Estilos a la Secciónd de Preguntas Frecuentes */
+
+.section5 {
+    width: 85%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estilos al titulo de la seccion 5*/
+.titulo-section5 {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Estilos al svg de la seccion 5*/
+.titulo-section5 svg {
+    margin: 0 auto;
+    width: 80px;
+    fill: var(--acento-amarillo);
+}
+
+/* estilos a todas las preguntas de toda la seccion */
+.preguntas {
+    width: 80%;
+    margin-top: 3%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* estilo al contenedor donde se encuentra la pregunta y la respuesta */
+.container-pregunta {
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* Estilos a los h3 de todos los titulos de preguntas */
+.titulo-preguntas h3 {
+    font-size: var(--texto-h3);
+
+}
+
+/* Estilos a todos los titulos de todas las preguntas "¿...?"*/
+.titulo-preguntas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    border: 2px solid var(--acento-amarillo);
+    padding: 10px 20px;
+    border-radius: 20px;
+    transition: 0.2s all linear;
+    /* para que cuando se deje de pasar el cursor vuelva a su estado original con animación lineal en todo el mocimiento*/
+
+}
+
+.titulo-preguntas:hover {
+    background-color: var(--color-fondo-hero);
+    transform: scale(1.02);
+    transition: 0.2s;
+}
+
+.titulo-preguntas.titulo-activo {
+    background-color: var(--acento-amarillo);
+    color: black;
+    transform: scale(1.02);
+    transition: 0.2s;
+}
+
+/* Estilos al icono +*/
+.icono-acordeon {
+    font-size: 2.5rem;
+}
+
+/* Estilos a las respuestas antes de darle a mostrar*/
+.respuestas {
+    display: none;
+    font-size: var(--texto-p);
+    font-family: var(--fuente-textos);
+    padding: 15px 20px;
+    background-color: var(--color-fondo-hero);
+    /* le ponemos border en la izq, derercha y abajo*/
+    border-bottom: solid 1px var(--acento-amarillo);
+    border-left: solid 1px var(--acento-amarillo);
+    border-right: solid 1px var(--acento-amarillo);
+    border-radius: 10px;
+}
+
+/* Estilos a las respuesta cuando se muestren*/
+.respuestas.mostrar {
+    display: block;
+}
+
+
+/* ESTILOS DEL AVISO LEGAL*/
+
+.header-legal {
+    background-color: var(--color-fondo-hero);
+    margin-bottom: 5%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px;
+}
+
+.header-legal h1 {
+    font-size: var(--texto-h1);
+}
+
+.contenido-legal {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.contenido-legal p,
+.contenido-legal ul {
+    color: rgb(216, 216, 216);
+    font-size: var(--texto-p);
+    font-family: var(--fuente-textos);
+}
+
+.contenido-legal ul {
+    margin: 1% 4%;
+}
+
+.contenido-legal h2 {
+    margin-bottom: 1%;
+    font-size: 2rem;
+}
+
+
+/* Estilos al CTA "¿Listo para empezar una vez por todas?"*/
+
+.cta {
+    background-color: var(--acento-amarillo);
+    box-shadow:
+        0 0 10px var(--acento-amarillo),
+        0 0 25px var(--acento-amarillo),
+        0 0 50px var(--acento-amarillo);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    color: black;
+}
+
+.cta h2 {
+    text-align: center;
+}
+
+.cta h3 {
+    font-size: var(--texto-h3);
+    text-align: center;
+}
+
+.cta button {
+    padding: 15px 25px;
+    border: solid 3px var(--acento-amarillo);
+    background-color: black;
+    border-radius: 20px;
+}
+
+
+.cta button a {
+    color: var(--acento-amarillo);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+@keyframes cta-animation {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.cta button {
+    animation: cta-animation 2s infinite;
+
+}
+
+
+/* Estilos al boton para volver arriba de la página */
+#btn-arriba {
+    position: fixed;
+    /* no ponemos fijado para ponerlo abajo a la derecha */
+    bottom: 30px;
+    /* margin abajo */
+    right: 30px;
+    /* margin right */
+    z-index: 1000;
+    /* lo ponemos por encima de todos los elementos de la web */
+    background-color: var(--acento-amarillo);
+    padding: 10px;
+    width: 70px;
+    height: 70px;
+    border: solid 3px black;
+    border-radius: 20px;
+    cursor: pointer;
+
+    /* Lo ocultamos para que aparezca lo que hemos hecho en js */
+    opacity: 0;
+    /* lo ponemos en opacidad 0 para que no se vea */
+    visibility: hidden;
+    /* evita que se clique el botón si es invisible */
+    transition: all 0.3s linear;
+    /* para que aparezca suavemente */
+}
+
+/* estilos al pasar el cursor por el boton */
+#btn-arriba:hover {
+    transform: scale(1.1);
+}
+
+/* estilos al boton cuando aparezca (clase puesta en js) */
+.btn-volverArriba-aparecer {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+/* ESTILOS A LA PÁGINA FORMULARIO */
+
+
+
+
+
+/* Estilos al footer */
+footer {
+    margin-top: 3%;
+    padding: 80px 0 25px;
+    background-color: var(--color-fondo-hero);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    clip-path: polygon(50% 30%, 100% 13%, 100% 35%, 100% 70%, 100% 100%, 50% 100%, 0 100%, 0% 70%, 0% 35%, 0 13%);
+}
+
+footer h2 {
+    text-align: left;
+}
+
+footer a img {
+    width: 32px;
+    height: 32px;
+    filter: invert(100%);
+}
+
+footer ul {
+    list-style-type: none;
+    display: flex;
+    gap: 20px;
+}
+
+footer p {
+    font-size: var(--texto-p);
+}
+
+footer a {
+    color: var(--acento-amarillo);
+}
+
+
+
+/* Responsibe Movil */
+
+@media (max-width: 768px) {
+
+    /* Estilos al menu */
+    .container-menu {
+        width: 100%;
+        position: relative; /* para que al poner el menu-paginas, tome como referencia a su contenedor padre que es este*/
+
+    }
+    .svg-menu-hamburguesa  {
+        fill: white; /* color del svg */
+        display: block;
+        width: 100px;
+        height: 100px;
+    }
+
+    /* estilos al logo de cerrar el menu */
+
+    .svg-menu-hamburguesa-cerrar {
+        display: none;
+    }
+
+    /* Estilos a lo de dentro del menu */
+    .menu {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+    }
+
+    .menu-paginas {
+        display: none;
+        opacity: 0;
+    }
+
+    /* estilos del menu-paginas-abierto declarado en js */
+    .menu-paginas-abierto {
+        display: block;
+        opacity: 1;
+        position: absolute; /* sirve para que se despliegue flotando con su referencia del container-menu*/
+        /* su posición: arriba del todo y pegado a la derecha*/
+        top: 100px; 
+        right: 5%;
+        z-index: 10000;
+    }
+
+    .menu-paginas-abierto ul {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--color-fondo-hero);
+        padding: 18px 15px;
+        border: var(--acento-amarillo) solid 1px;
+        border-radius: 10px;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    .menu-paginas-abierto ul li {
+        text-align: right;
+        width: 100%;
+        border: 0;
+        background-color: 0;
+    }
+
+    
+    .hero {
+        height: auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .hero h1 {
+        font-size: var(--texto-h1-movil);
+    }
+
+    .hero img {
+        margin-top: 20px;
+        width: 385px;
+        height: 480px;
+    }
+
+    .hero img:hover {
+        transform: scale(1.05);
+        /* hacemos que crezca */
+    }
+
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        height: auto;
+        width: 85%;
+    }
+
+    .section2 {
+        height: auto;
+    }
+
+    .planes {
+        grid-template-columns: 1fr;
+        width: 85%;
+        max-width: 1200px;
+    }
+
+    .planes div:hover {
+        transform: scale(1.03);
+        /* para que crezca */
+        box-shadow: var(--acento-amarillo) 0px 0px 10px 8px;
+        /* sombra amarilla */
+        transition: 1s;
+        /* duracion de lo que hemos puesto anteriormente*/
+    }
+
+
+    /* estilos a la seccion 3*/
+    .section3-div1 {
+        background-color: #1e1e1e;
+        width: 85%;
+        display: flex;
+        flex-direction: column;
+        align-content: center;
+        justify-content: space-around;
+        flex-basis: 40%;
+        align-items: center;
+        border: solid 1px var(--acento-amarillo);
+        padding: 15px 20px;
+        border-radius: 20px;
+    }
+
+    /* estilos a los textos de los 2 divs de la seccion 3 */
+    .section3-div1-texto,
+    .section3-div2-texto {
+        width: 90%;
+    }
+
+
+    /* estilos al h3 y p de los textos de los 2 divs */
+    .section3-div1-texto h3, .section3-div2-texto h3, .curso1-texto h3, .curso2-texto h3, .curso3-texto h3  {
+        margin: 10% 0;
+        text-align: center;
+    }
+
+    .section3-div1-texto p, .section3-div2-texto p, .curso1-texto p, .curso2-texto p, .curso3-texto p {
+        margin: 10% 0;
+        text-align: justify;
+
+    }
+
+    /* estilos al separador */
+    .section3-div1-texto hr {
+        margin: 0 auto 15px;
+    }
+
+    /* Estilos a todos los botones de los cursos y al boton del div 1 de la seccion 3*/
+    .btn-cursos, .section3-button {
+        margin: 10% 0;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .section3-div1 button {
+        width: 85%;
+    }
+
+    .section3-div1 img, .section3-div2 img {
+        width: auto;
+        height: auto;
+    }
+
+    .curso1, .curso3 {
+        flex-direction: column;
+        width: 85%;
+    }
+
+    .curso1-texto, .curso2-texto, .curso3-texto {
+        width: 85%;
+    }
+
+    .curso1-texto hr, .curso2-texto hr, .curso3-texto hr {
+        margin: 0 auto;
+    }
+
+    .curso2 {
+        flex-direction: column-reverse;
+        width: 85%;
+    }
+
+    .button-curso1 button, .button-curso2 button, .button-curso3 button {
+        margin: 5% auto;
+        width: 85%;
+    }
+
+    /* Estilos a la seccion de preguntas frecuentes */
+
+    .preguntas {
+        width: 100%;
+        margin: 5% 0;
+    }
+
+    .titulo-section5 h2 {
+        text-align: center;
+    }
+
+    /* Estilos al CTA */
+    .cta h2 {
+        font-size: var(--texto-h2-movil);
+    }
+
+    .cta h3 {
+        font-size: var(--texto-h3-movil);
+    }
+
+    /* Estilos respondives al footer */
+    footer p {
+        text-align: center;
+        margin-top: 15%;
+    }
+
+    footer ul {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+}
