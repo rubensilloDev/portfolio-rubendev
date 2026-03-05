@@ -5,12 +5,19 @@
     
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+
+
 /*Estilos Globales*/
 body {
+    background-color: #DFE7FF;
     font-family: Arial, Helvetica, sans-serif;
-    max-width: 900px;
-    margin: 20px auto 40px; /*Para poner margen arriba y abajo de la pagina*/
-
+    max-width: 1500px;
 }
 
 @keyframes prueba1 {
@@ -25,17 +32,25 @@ body {
 }
 
 /*Estilos al titulo principal*/
-header {
+.inicio {
+    width: 100%;
+    background-color: white;
+    width: 90%;          /* O un ancho fijo como 800px */
+    max-width: 100%;   
+    margin: 10px auto;
+    background-color: red;
     padding: 10px;
-    background-color: var(--general_color);
     text-align: center;
     margin-bottom: 20px; /*Margen de debajo del header*/
-    border-radius: 4px; /*Borde del cuadro del header*/
-    box-shadow:  0px 1px 8px 4px black; /*Para poner sombra*/
     animation-name: prueba1;
     animation-duration: 2s;
     animation-timing-function: ease-out;
     animation-fill-mode: forwards;
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center;     /* Centra verticalmente */
+
 }
 
 
@@ -43,13 +58,20 @@ header {
 
 h1 {
     color: white;
+    background-color: aqua;
+    display: flex;
+    align-items: center;
     font-weight: 10px;
     text-shadow: 2px 3px 4px black;
     animation-name: prueba1;
     animation-duration: 2s;
     animation-timing-function: ease-out;
     animation-fill-mode: forwards;
+    
 }
+
+
+
 
 @keyframes prueba2 {
     0% {
@@ -58,27 +80,38 @@ h1 {
 }
 
 .imagen1 {
-    display: block; /*Convierte a la imagen en un elemento de bloque (ya que es de line), para que acepte los margenes*/
-    margin: 20px auto; /*Para poner la imagen centrada*/
-    border-radius: 10px; /*Borde de la imagen*/
+    margin: 30px auto; /*Para poner la imagen centrada*/
+    border-radius: 10000px; /*Borde de la imagen*/
     box-shadow: 4px 4px 8px var(--general_color);/*Sombra del borde de la imagen*/
-    width: 300px; /*Tamaño de la imagen*/
+    width: 200px; /*Tamaño de la imagen*/
+    height: 200px;
+    background-color: black;
 }
 
 .actividades {
+    background-color: white;
+    width: 90%;          /* O un ancho fijo como 800px */
+    max-width: 1000px;   /* Es buena práctica para que no se vea gigante en pantallas grandes */
+    margin: 0 auto;
     border-style: none;
     padding: 1px 15px;
     border-radius: 4px;
     border-color: rgb(255, 255, 255);
-    box-shadow: 1px 1px 10px 5px black ;
+    box-shadow: 1px 1px 15px 1px black ;
     margin-bottom: 20px;
+    padding: 15px;
+
 }
 
 /*Estilos al h2 "2ºSMR- B Introducción al desarrollo web"*/
 .t1 {
-    text-shadow: 2px 1px 3px var(--general_color);
+    font-size: 30px;
 }
 
+li a {
+    text-decoration: none;
+    font-weight: bolder;
+}
 .encabezado1 {
     display: inline-block;  /*Ponemos el h2 como bloque para que coja los estilos*/
     margin-bottom: 1px;
@@ -116,3 +149,6 @@ ol {
     transition: 0.5s; /*Transición de lo puesto anterior de 0,5 seg*/
 }
 
+.actividadeshtml {
+    margin-top: 0px;
+}
