@@ -686,6 +686,7 @@ a {
 .tarjeta-texto-curso svg {
     width: 30px;
     height: 30px;
+    fill: gray;
 }
 
 /* estilos a los segundos SVG de los 3 cursos */
