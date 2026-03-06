@@ -31,11 +31,10 @@
 
     /* Móvil */
     --texto-base-movil: 1rem;
-    --texto-h1-movil: 2.3rem;
+    --texto-h1-movil: 2.5rem;
     --texto-h2-movil: 2rem;
     --texto-h3-movil: 1.05rem;
-    --texto-p-movil: 0.8rem;
-    --texto-pequeno-movil: 0.875rem;
+    --texto-p-movil: 0.7rem;
 }
 
 
@@ -53,6 +52,9 @@ body {
     font-family: sans-serif;
     color: white;
     background-color: var(--color-principal);
+    background-image: url('./img/cat-han-W_5Eakb1598-unsplash.jpg');
+    background-image: cover;
+    background-size: cover;
 }
 
 /* estilos a todos los h1 */
@@ -78,6 +80,7 @@ h1 {
     color: var(--acento-amarillo);
     margin-bottom: 0.5%;
     font-size: var(--texto-p);
+    text-align: center;
 }
 
 /* estilos a todos los p */
@@ -328,10 +331,70 @@ a {
     /* hacemos que crezca */
 }
 
-/* Estilos a la seccion 1*/
-.section1 {
+
+/* Estilos section1 */
+
+/* estilos para la animacion al hacer scroll    */
+
+.container-titulo-section1.oculto {
+    opacity: 0;
+    transform: translateY(-150px);
+    transition: 0.5s all ease;
+}
+
+.container-titulo-section1.visible {
+    opacity: 1;
+    transform: translateY(0);       
+}
+
+
+/* estilos para la animacion de las tarjetas*/
+
+/* tarjeta 1 */
+.t-1.oculto {
+    opacity: 0;
+    transform: translateX(-150px);
+    transition: 2s all ease;
+    transition-delay: 0.1s;
+}
+
+.t-1.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* tarjeta 2 */
+.t-2.oculto {
+    opacity: 0;
+    transform: translateY(-150px);
+    transition: 2s all ease;
+    transition-delay: 0.1s;
+}
+
+.t-2.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* tarjeta 2 */
+.t-3.oculto {
+    opacity: 0;
+    transform: translateX(150px);
+    transition: 1s all ease;
+    transition-delay: 0.1s;
+}
+
+.t-3.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* Estilos a la seccion 1 y 4*/
+.section1, .section4 {
     margin-top: 5%;
     text-align: center;
+    height: auto;
 }
 
 .titulo-section1 {
@@ -339,18 +402,22 @@ a {
     text-align: center;
 }
 
-/* Estilos al contenedor de las tarjetas */
-.tarjetas {
+/* Estilos al contenedor de las tarjetas de la seccion 1 y 4 */
+.tarjetas, .container-experiencia {
     width: 80%;
-    max-width: 1500px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    height: auto;
     margin: 5% auto;
 }
 
-/* Estilos a todas las tarjetas */
-.tarjeta {
+.container-texto-experiencia {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Estilos a todas las tarjetas de la seccion1 y de la seccion 4 */
+.tarjeta, .tarjeta-experiencia {
     background-color: var(--color-fondo-hero);
     padding: 30px 25px;
     margin: 0 auto; /* centramos las tarjetas*/
@@ -360,12 +427,12 @@ a {
     flex-direction: column;
     justify-content: space-between; /* justificación vertical */
     align-items: center; /* centramos horizontalmente */
-    gap: 20px;
+    gap: 25px;
     border-radius: 30px;
     transition: all 1s ease;
 }
 
-.tarjeta svg {
+.tarjeta svg, .tarjeta-experiencia svg {
     fill: var(--acento-amarillo);
     background-color: transparent;
     width: 100px;
@@ -373,20 +440,20 @@ a {
 }
 
 
-.tarjeta:hover {
+.tarjeta:hover, .tarjeta-experiencia:hover {
     transform: scale(1.1);
     border: solid 2px var(--acento-amarillo);
     transition: 0.5s;
 }
 
-.tarjeta h3 {
+.tarjeta h3, .tarjeta-experiencia h3 {
     font-size: var(--texto-h3);
     font-family: var(--fuente-titulos);
     text-align: center;
     color: white;
 }
 
-.tarjeta p {
+.tarjeta p, .tarjeta-experiencia p {
     font-size: 1.2rem;
     text-align: center;
     color: var(--color-texto-gris);
@@ -395,7 +462,7 @@ a {
 
 /* Estilos a las seccion 4*/
 
-.section4 {
+.section5 {
     background-color: var(--color-fondo-hero);
     width: 100%;
     padding: 5% 0 ;
@@ -407,8 +474,7 @@ a {
     margin: 0 auto;
 }
 
-/* Estilos al h2 de la seccion 2*/
-.titulo-section4 {
+.titulo-section5 {
     text-align: center;
 }
 
@@ -545,7 +611,7 @@ a {
     box-shadow: var(--acento-amarillo) 0px 0px 10px 8px
 }
 
-/* estilos a la sección 3*/
+/* estilos a la sección 2*/
 
 .section2 {
     text-align: center;
@@ -573,7 +639,7 @@ a {
 
 .tarjetas-servicios {
     width: 85%;
-    margin: 5% auto;
+    margin: 2% auto;
     display: grid;
     gap: 50px;
     /* lo ponemos que sean 3 columnas de 2 filas */
@@ -723,8 +789,51 @@ a {
 }
 
 
-/* Estilos a todos los botones de los servicios (a)*/
+/* Estilos para los efectos de scroll */
 
+/* curso 1 */
+.curso-1.oculto {
+    opacity: 0;
+    transform: translateX(-150px);
+    transition: 2s all ease;
+    transition-delay: 0.1s;
+}
+
+.curso-1.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* tarjeta 2 */
+.curso-2.oculto {
+    opacity: 0;
+    transform: translateY(-150px);
+    transition: 2s all ease;
+    transition-delay: 0.1s;
+}
+
+.curso-2.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* tarjeta 2 */
+.curso-3.oculto {
+    opacity: 0;
+    transform: translateX(150px);
+    transition: 1s all ease;
+    transition-delay: 0.1s;
+}
+
+.curso-3.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+
+
+/* Estilos a todos los botones de los servicios (a)*/
 .servicio-tarjeta-boton {
     background-color: var(--acento-amarillo);
     border: 1px solid var(--acento-amarillo);
@@ -746,18 +855,36 @@ a {
 
 
 /* Estilos a los testimonios */
+.section3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5%;
+}
+
+.section3 h2 {
+    font-size: var(--texto-h2);
+    margin-bottom: 3%;
+
+}
+
+/* estilos al nombre de cada persona del cambio fisico */
+.testimoniosNombre {
+    margin-top: 2%;
+    font-size: 2.5rem;
+}
 
 .carrusel {
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 15px;
-    width: 85%;
+    width: 70%;
     margin: 0 auto;
 }
 
 .carrusel-ventana {
     overflow: hidden; /* oculta los slides que no toca */
-    flex: 1;
 }
 
 .carrusel-testimonios {
@@ -766,8 +893,22 @@ a {
 }
 
 .img-cambiosFisicos {
-    min-width: 100%;
-    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--acento-amarillo);
+    border-radius: 20px;
+    background-color: var(--color-fondo-hero);
+    min-width: 100%; /* que ocupe como minimo el 100% para que solo se vea 1 imagen en el carrusel */
+}
+
+.img-cambiosFisicos img {
+    background-color: var(--acento-amarillo);
+    border-radius: 10px;
+    width: 70%;
+    height: 70%;
+    object-fit: cover; /* ajusta las imagenes sin deformarlas */
 }
 
 /* estilos a los botones del carrusel*/
@@ -775,7 +916,6 @@ a {
     background-color: var(--acento-amarillo);
     border: none;
     border-radius: 50%;
-    font-size: 1.2rem;
     cursor: pointer;
     flex-shrink: 0;
     transition: 0.3s;
@@ -791,9 +931,18 @@ a {
     transform: scale(1.1);
 }
 
+/* Estilos a la seccion de "Mi Experiencia" */
+
+.container-texto-experiencia h3 {
+    font-size: 2.5rem;
+}
+
+.container-texto-experiencia p {
+    font-size: 1.5rem;
+}
 /* Estilos a la Secciónd de Preguntas Frecuentes */
 
-.section5 {
+.section6 {
     width: 85%;
     margin: 0 auto;
     display: flex;
@@ -803,14 +952,14 @@ a {
 }
 
 /* Estilos al titulo de la seccion 5*/
-.titulo-section5 {
+.titulo-section6 {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
 /* Estilos al svg de la seccion 5*/
-.titulo-section5 svg {
+.titulo-section6 svg {
     margin: 0 auto;
     width: 80px;
     fill: var(--acento-amarillo);
@@ -970,6 +1119,7 @@ a {
     font-weight: bold;
 }
 
+/* animación del cta */
 @keyframes cta-animation {
     0% {
         transform: scale(1);
@@ -1112,6 +1262,7 @@ footer a {
         display: block;
         opacity: 1;
         position: absolute; /* sirve para que se despliegue flotando con su referencia del container-menu*/
+
         /* su posición: arriba del todo y pegado a la derecha*/
         top: 100px; 
         right: 5%;
@@ -1140,7 +1291,7 @@ footer a {
     .hero {
         height: auto;
         grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr;
+        grid-template-rows: 1fr 0.9fr;
     }
 
     .hero h1 {
@@ -1148,8 +1299,9 @@ footer a {
     }
 
     .hero img {
-        width: 385px;
-        height: 480px;
+        margin: 0 auto;
+        width: 100%;
+        height: 60%;
     }
 
     .hero img:hover {
@@ -1161,34 +1313,52 @@ footer a {
         margin: 10% auto;
         transition: 0.5s all linear;
         display: block;
-}
-
-.container-btn-hero:hover {
-    transform: scale(1.05);
-    transition: 0.5s;
-}
-
-.btn-hero {
-    box-shadow: var(--sombra-neon-amarilla);
-    background-color: var(--acento-amarillo);
-    border-radius: 20px;
-    padding: 15px 25px;
-    color: black;
-    font-family: var(--fuente-textos);
-    font-weight: bold;
-    font-size: var(--texto-p);
-    margin-top: 50px;
-}
-
-
-    .tarjetas {
-        grid-template-columns: 1fr;
-        gap: 45px;
-        height: auto;
-        width: 85%;
     }
 
-    .section4 {
+    .container-btn-hero:hover {
+        transform: scale(1.05);
+        transition: 0.5s;
+    }
+
+    .btn-hero {
+        box-shadow: var(--sombra-neon-amarilla);
+        background-color: var(--acento-amarillo);
+        border-radius: 20px;
+        padding: 15px 25px;
+        color: black;
+        font-family: var(--fuente-textos);
+        font-weight: bold;
+        font-size: var(--texto-p);
+        margin-top: 50px;
+    }
+
+    /* Estilos de scroll a la section 1*/
+    
+    .t-1.oculto, .t-3.oculto, .curso-1.oculto, .curso-3.oculto {
+        transform: translatex(-150px);
+    }
+
+    .t-1.visible, .t-3.visible, .curso-1.visible, .curso-3.visible {
+        transform: translateX(0);
+    }
+
+    .t-2.oculto, .curso-2.oculto {
+        transform: translateX(150px);
+    }
+
+    .t-2.visible, .curso-2.visible {
+        transform: translateX(0);
+    }
+
+    /* Estilos a las tarjetas de la seccion 1*/
+    .tarjetas {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        height: auto;
+        width: 100%;
+    }
+
+    .section5 {
         height: auto;
     }
 
@@ -1197,9 +1367,22 @@ footer a {
         text-align: center;
     }
 
+    /* Estilos a la seccion "MI experiencia"*/
+    .section4 {
+        height: auto;
+    }
+
+    .container-experiencia {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 50px;
+    width: 90%;
+  }
+
     /* Estilos a los planes */
 
-    .section4 {
+    .section5 {
         text-align: center;
     }
 
@@ -1207,7 +1390,7 @@ footer a {
         grid-template-columns: 1fr;
         gap: 20px;
         width: 85%;
-        margin: 0 auto;
+        margin: 5% auto;
     }
     
     .plan-2 {
@@ -1217,6 +1400,7 @@ footer a {
     /* estilos a la seccion 3*/
 
     .tarjetas-servicios {
+        margin-top: 5%;
         grid-template-columns: 1fr;
     }
 
@@ -1263,7 +1447,7 @@ footer a {
         margin: 5% 0;
     }
 
-    .titulo-section5 h2 {
+    .titulo-section6 h2 {
         text-align: center;
     }
 

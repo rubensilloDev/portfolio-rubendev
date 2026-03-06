@@ -106,25 +106,55 @@ const logoHamburguesa = document.querySelector('.svg-menu-hamburguesa')
 const menuDesplegado = document.querySelector('.menu-paginas')
 const logoHamburguesaCerrado = document.querySelector('.svg-menu-hamburguesa-cerrar')
 
+// aqui definimos que cuando se haga clicl pase lo que esta dentro
 logoHamburguesa.addEventListener('click', () => {
-    menuDesplegado.classList.toggle('menu-paginas-abierto') 
+    menuDesplegado.classList.toggle('menu-paginas-abierto') // le cambie la clase a "menu-paginas-abierto" y se pondra con los estilos dados en css
     logoHamburguesaCerrado.classList.add('menu-hamburguesa-cerrado-aparecer')
-
 })
 
 
-// CARRUSEL DE TESTIMONIOS
-const carruselTestimonios = document.querySelector('.carrusel-testimonios')
-const botonesCarrusel = document.querySelectorAll('.carrusel-btn')
-let indiceActual = 0
-const totalSlides = document.querySelectorAll('.img-cambiosFisicos').length
+// CARRUSEL DE LOS TESTIMONIOS 
 
-botonesCarrusel[0].addEventListener('click', () => {
-    indiceActual = indiceActual === 0 ? totalSlides - 1 : indiceActual - 1
-    carruselTestimonios.style.transform = `translateX(-${indiceActual * 100}%)`
+// primero creamos las variables a usar
+let carruselTestimonios = document.querySelector('.carrusel-testimonios')
+let botonAnterior = document.querySelector('.botonAnterior-carrusel')
+let botonSiguiente = document.querySelector('.botonSiguiente-carrusel')
+let posicionCarruselActual = 0
+
+// empezamos con el boton siguiente
+botonSiguiente.addEventListener('click', () => { // aqui quiero que cuando se le de al boton, el carrusel de mueva de posicion a la derecha por lo que -100
+    // empezamos con un if para decir, si la posicion es < que -600 ejecuta la funcion que es el mover hacia la derecha el slide, si no no lo ejecutes, porque asi evitamos que el slide termine en la utlima imagen
+    if (posicionCarruselActual > -600) {
+    posicionCarruselActual = posicionCarruselActual - 100 // definimos que cuando se le de al botonSiguiente se haga esta operación
+    carruselTestimonios.style.transform = `translateX(${posicionCarruselActual}%)` // aqui basicamente estamos diciendo: cuando se le de al clic que que le apliques el estilo css que acabamos de definir, que le pone un transform -100% que hace que el carrusel vayya completamente hacia la izquierda
+    }})
+
+// Ahora el boton que saca el anterior carrusel, el cual vamos ha hacer lo mismo pero al contrario
+botonAnterior.addEventListener('click', () => {
+    if (posicionCarruselActual < 0 ) {
+    posicionCarruselActual += 100 // estamos haciendo lo mismo que el anterior pero mas breve y al contrario
+    carruselTestimonios.style.transform = `translateX(${posicionCarruselActual}%)`
+    }})
+
+
+
+    
+
+// ANIMACIONES AL HACER SCROLL
+// declaramos una constante que recoja todos los elementos con la clase .oculto del css
+let elemetosOcultos = document.querySelectorAll('.oculto')
+
+// definimos una constante que va a ser una funcion que observe y si detecte algo, que ejecute lo de dentro de la función
+const observer = new IntersectionObserver(function (elementosDetectados) {
+    
+    elementosDetectados.forEach(elementoDetectadoIndividual => { // Y por cada elemento que detecte
+    if (elementoDetectadoIndividual.isIntersecting === true) { // y si esta en la pantalla (isIntersecting)
+        elementoDetectadoIndividual.target.classList.add('visible') // se ejecuta esto, que es que se añade la clase 'visible'
+    }
+    })
 })
 
-botonesCarrusel[1].addEventListener('click', () => {
-    indiceActual = indiceActual === totalSlides - 1 ? 0 : indiceActual + 1
-    carruselTestimonios.style.transform = `translateX(-${indiceActual * 100}%)`
+// hacemos que vigile los elementos de la lista definida aqui => let elemetosOcultos = document.querySelectorAll('.oculto')
+elemetosOcultos.forEach(elementoOculto => { // por cada elemento de esta lista
+    observer.observe(elementoOculto) // le decimos al observer que vigile a cada elemento oculto par que se active luego el bloque anterior 
 })
