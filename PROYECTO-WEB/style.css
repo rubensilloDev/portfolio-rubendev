@@ -1181,7 +1181,163 @@ a {
 
 /* ESTILOS A LA PÁGINA FORMULARIO */
 
+.header-formulario {
+    background-color: var(--color-fondo-hero);
+    height: 75vh;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
 
+.intro-formulario {
+    width: 80%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.intro-formulario h1 {
+    font-size: var(--texto-h1);
+}
+
+.intro-formulario h3 {
+    font-size: var(--texto-h3);
+}
+
+/* Estilos a todo el contenido de la pagina formulario */
+
+.contenido-formulario{
+    margin-top: 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.contenido-formulario img {
+    width: 80%;
+}
+
+/* Estilos al formulario */
+/* estilos a su contenedor */
+
+.container-formulario {
+    background-color: var(--color-fondo-hero);
+    border-radius: 20px;
+    border: solid 2px gray;
+    padding: 30px 40px;
+    transition: 0.5s all ease;
+}
+
+.container-formulario:hover {
+    border: solid 2px var(--acento-amarillo);
+    transition: 0.2s all ease-in;
+}
+
+.container-formulario label {
+    font-size: var(--texto-p);
+    font-family: var(--fuente-textos);
+    font-weight: bold;
+}
+
+#miFormulario {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.campos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mensaje-info-formulario {
+    margin-bottom: 3%;
+    text-align: center;
+    color: var(--color-texto-gris);
+}
+
+
+/* estilos a todos los inputs, select y text areas tanto en normal como cuando esta válido*/
+.container-formulario input, .container-formulario select, .container-formulario textarea, .container-formulario input:valid, .container-formulario select:valid, .container-formulario textarea:valid {
+    background-color: black;
+    color: var(--color-texto-gris);
+    font-size: var(--texto-p);
+    padding: 15px;
+    border: 2px solid gray;
+    border-radius: 10px;
+}
+
+/* estilos a todos los placeholders*/
+.container-formulario input::placeholder, .container-formulario select::placeholder, .container-formulario textarea::placeholder {
+    color: gray;
+    font-size: var(--texto-p);
+    
+}
+
+/* estilos a todos los inputs, selects y textareas cuando se hace clic en el*/
+.container-formulario input:focus, .container-formulario select:focus, .container-formulario textarea:focus {
+    outline: none; /* quita el border predeterminado del navegador */
+    border-color: var(--acento-amarillo);
+}
+
+/* Estilos al boton de enviar */
+.btn-formulario {
+    text-align: center;
+
+}
+
+.btn-formulario button {
+    background-color: var(--acento-amarillo);
+    border-radius: 20px;
+    border: none;
+    padding: 20px 40px;
+    font-family: var(--fuente-titulos);
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.5s all ease;
+}
+
+.btn-formulario button:hover {
+    box-shadow: var(--sombra-neon-amarilla);
+    border: none;
+    transform: scale(1.05) rotate(-1deg);
+    transition: 0.3s all ease;
+}
+
+.error-mensaje {
+    display: none;
+    color: red;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    transition: 0.2s all ease;
+}
+
+.error-mensaje.visible {
+    display: block;
+    transition: 0.2s all ease;
+}
+
+.exito-mensaje {
+    display: none;
+    color: #2BFF00;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    transition: 0.2s all ease;
+}
+
+.exito-mensaje.visible {
+    display: block;
+    transition: 0.2s all ease;
+}
 
 
 

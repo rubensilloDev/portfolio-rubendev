@@ -10,74 +10,94 @@
 </head>
 
 <body>
-    <header>
-
+    <header class="header-formulario">
+        <section class="intro-formulario">
+            <h3 class="encabezados">- Toma Acción -</h3>
+            <h1>Formulario</h1>
+            <h3>Rellena este formulario para poder trabajar 1:1 conmigo en marcha de tu cambio físico.</h3>
+            <p>*Tras rellenar el formulario y confirmar el pago correctamente, en las 24/48h siguientes se te informará
+                a
+                traves de WhatsApp para poder empezar con tu cambio físico*</p>
     </header>
     <main class="contenido-formulario">
-        <section class="intro-formulario">
-            <h1>Formulario</h1>
-            <p>Rellena este formulario para poder trabajar 1:1 conmigo en marcha de tu cambio físico.</p>
-            <p>Tras rellenar el formulario y confirmar el pago correctamente, en las 24/48h siguientes se te informará a
-            traves de WhatsApp para poder empezar con tu cambio físico</p>
-        </section>
-        <br>
-        <br>
-        <br>
-        <section class="formulario">
+        <section>
             <div class="img-formulario">
                 <img src="./img/gemini-redimension.png" alt="">
             </div>
+        </section>
+        <section class="formulario">
             <div class="container-formulario">
+                <p class="mensaje-info-formulario"><em>Los campos marcados con (*) deben de ser rellenados obligatoriamente.</em></p>
                 <form id="miFormulario">
-                    <label for="nombre">Nombre</label>
-                    <input type="text" id="nombre" placeholder="Tu nombre" required>
-                    <br>
-                    <label for="apellidos">Apellidos</label>
-                    <input type="text" id="apellido1" placeholder="Tu Primer Apellido" required>
-                    <br>
-                    <label for="apellido2">Segundo Apellido</label>
-                    <input type="text" id="apellido2" placeholder="Tu Segundo Apellido" required>
-                    <br>
-                    <label for="email">Correo Electrónico:</label>
-                    <input type="email" id="email" placeholder="ejemplo@gmail.com" required>
-                    <br>
-                    <label for="plan">Plan de Interés:</label>
-                    <select id="plan">
-                        <option value="Mensual">Plan Mensual (40€)</option>
-                        <option value="Trimestral">Plan Trimestral (99€)</option>
-                        <option value="Anual">Plan Anual (450€)</option>
-                    </select>
-                    <br>
-                    <label for="extras">Extras</label>
-                    <select id="extras">
-                        <option value="Curso-Pérdida-de-Grasa">Curso de Pérdida de Grasa</option>
-                        <option value="Curso-Ganancia-de-Masa-Muscular">Curso de Ganancia de Masa Muscular</option>
-                        <option value="Curso-Nutrición-y-Dietética">Curso de Nutrición y Dietética</option>
-                    </select>
-                    <br>
-                    <label for="mensaje">¿Cuál es tu objetivo físico?:</label>
-                    <br>
-                    <textarea id="mensaje" rows="4" placeholder="Cuéntame un poco sobre ti..." required></textarea>
-                    <br>
-                    <button type="submit"">ENVIAR</button>
+                    <div class="campos">
+                        <label for="nombre">Nombre*</label>
+                        <input type="text" id="nombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="campos">
+                        <label for="apellidos">Apellidos*</label>
+                        <input type="text" id="apellido1" placeholder="Tu Primer Apellido" required>
+                    </div>
+                    <div class="campos">
+                        <label for="email">Tu mejor Email*</label>
+                        <input type="email" id="email" placeholder="ejemplo@gmail.com" required>
+                    </div>
+                    <div class="campos">
+                        <label for="objetivo-fisico">Objetivo Físico</label>
+                        <select id="objetivo-fisico">
+                            <option value="perder-grasa">Perder Grasa</option>
+                            <option value="masa-muscular">Ganar Masa Muscular</option>
+                            <option value="salud">Estar más Sano y mejorar mi composición corporal
+                            </option>
+                        </select>
+                    </div>
+                    <div class="campos">
+                        <label for="plan">Plan de Interés*</label>
+                        <select id="plan">
+                            <option value="Mensual">Plan Mensual (40€)</option>
+                            <option value="Trimestral">Plan Trimestral (99€)</option>
+                            <option value="Anual">Plan Anual (450€)</option>
+                        </select>
+                    </div>
+                    <div class="campos">
+                        <label for="extras">Extras</label>
+                        <select id="extras">
+                            <option value="sinExtras">Ninguno</option>
+                            <option value="Curso-Pérdida-de-Grasa">Curso de Pérdida de Grasa</option>
+                            <option value="Curso-Ganancia-de-Masa-Muscular">Curso de Ganancia de Masa Muscular</option>
+                            <option value="Curso-Nutrición-y-Dietética">Curso de Nutrición y Dietética</option>
+                        </select>
+                    </div>
+                    <div class="campos">
+                        <label for="mensaje">Cuentame tu situación y contexto actual</label>
+                        <textarea id="mensaje" rows="4" placeholder="Cuéntame un poco sobre ti..." required></textarea>
+                    </div>
+                    <span class="error-mensaje">❌ Rellena los campos obligatorios</span>
+                    <span class="exito-mensaje">✅ Enviado Exitosamente</span>
+                    <div class="btn-formulario">
+                        <button type="submit"">ENVIAR FORMULARIO</button>
+                    </div>
+                </div>
         </section>
     </main>
     <footer>
         <p>© 2026 Team Rubén. Todos los derechos reservados.</p>
-        <div class="legal">
-            <ul>
-                <li><a href="./aviso-legal.html" target="_blank">Aviso Legal</a></li>
-                <li><a href="./politica-de-privacidad.html" target="_blank">Política de Privacidad</a></li>
-                <li><a href="./cookies.html" target="_blank">Política de Cookies</a></li>
-                <li><a href="./terminos-y-condiciones.html" target="_blank">Términos y condiciones</a></li>
-            </ul>
-        </div>
-        <div class="rrss">
-            <a href=""><img src="./img/instagram.svg" alt="Icono de la red social Instagram"></a>
-            <a href=""><img src="./img/tiktok.svg" alt="Icono de la red social Tiktok"></a>
-            <a href=""><img src="./img/youtube.svg" alt="Icono de la red social Youtube"></a>
-        </div>
-    </footer>
-    <script src="./javascript.js"></script>
+        <div class=" legal">
+                            <ul>
+                                <li><a href="./aviso-legal.html" target="_blank">Aviso Legal</a></li>
+                                <li><a href="./politica-de-privacidad.html" target="_blank">Política de Privacidad</a>
+                                </li>
+                                <li><a href="./cookies.html" target="_blank">Política de Cookies</a></li>
+                                <li><a href="./terminos-y-condiciones.html" target="_blank">Términos y condiciones</a>
+                                </li>
+                            </ul>
+                    </div>
+                    <div class="rrss">
+                        <a href=""><img src="./img/instagram.svg" alt="Icono de la red social Instagram"></a>
+                        <a href=""><img src="./img/tiktok.svg" alt="Icono de la red social Tiktok"></a>
+                        <a href=""><img src="./img/youtube.svg" alt="Icono de la red social Youtube"></a>
+                    </div>
+                    </footer>
+                    <script src="./javascript.js"></script>
 </body>
+
 </html>

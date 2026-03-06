@@ -158,3 +158,11 @@ const observer = new IntersectionObserver(function (elementosDetectados) {
 elemetosOcultos.forEach(elementoOculto => { // por cada elemento de esta lista
     observer.observe(elementoOculto) // le decimos al observer que vigile a cada elemento oculto par que se active luego el bloque anterior 
 })
+
+
+// MENSAJES FORMULARIOS
+
+let mensajeErrorFormulario = document.querySelector('error-mensaje')
+let mensajeExitoFormulario = document.querySelector('exito-mensaje')
+
+
