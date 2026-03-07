@@ -1183,6 +1183,7 @@ a {
 
 .header-formulario {
     background-color: var(--color-fondo-hero);
+    width: 100%;
     height: 75vh;
     text-align: center;
     display: flex;
@@ -1266,6 +1267,7 @@ a {
 /* estilos a todos los inputs, select y text areas tanto en normal como cuando esta válido*/
 .container-formulario input, .container-formulario select, .container-formulario textarea, .container-formulario input:valid, .container-formulario select:valid, .container-formulario textarea:valid {
     background-color: black;
+    width: 100%;
     color: var(--color-texto-gris);
     font-size: var(--texto-p);
     padding: 15px;
@@ -1614,6 +1616,36 @@ footer a {
 
     .cta h3 {
         font-size: var(--texto-h3-movil);
+    }
+
+    /* Responsive del Formulario */
+    .intro-formulario h1 {
+        font-size: var(--texto-h1-movil);
+    }
+
+    .intro-formulario h2 {
+        font-size: var(--texto-h2-movil);
+    }
+
+    .contenido-formulario {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        overflow-x: hidden;
+    }
+
+    .img-formulario img {
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .container-formulario {
+        padding: 30px 15px; 
+        width: 100%;
+    }
+
+    .btn-formulario button {
+        font-size: 1.2rem;
     }
 
     /* Estilos respondives al footer */

@@ -1,4 +1,4 @@
-/*
+
 const TOKEN = "8731988014:AAHeNxts7gPPORMffnOPs4nX6_fcE1LOyRo";
 const CHAT_ID = 6185059540; // Pon aquí tu número de ID
 
@@ -29,7 +29,7 @@ document.getElementById("miFormulario").addEventListener("submit", function(even
         })
         .catch(err => alert("Error de red: " + err));
 });
-*/
+
 
 
 
