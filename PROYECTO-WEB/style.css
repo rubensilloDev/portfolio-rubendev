@@ -460,7 +460,7 @@ a {
 }
 
 
-/* Estilos a las seccion 4*/
+/* Estilos a las seccion 5*/
 
 .section5 {
     background-color: var(--color-fondo-hero);
@@ -1296,6 +1296,7 @@ a {
 
 .btn-formulario button {
     background-color: var(--acento-amarillo);
+    color: black;
     border-radius: 20px;
     border: none;
     padding: 20px 40px;
@@ -1383,6 +1384,11 @@ footer a {
 /* Responsive Movil */
 
 @media (max-width: 768px) {
+    
+    .titulos-secciones {
+        text-align: center !important;
+    }
+
 
     /* Estilos al menu */
     .container-menu {
@@ -1491,9 +1497,13 @@ footer a {
     }
 
     /* Estilos de scroll a la section 1*/
+    .container-titulo-section1.oculto {
+        transform: translateY(-30px);
+    }
+    
     
     .t-1.oculto, .t-3.oculto, .curso-1.oculto, .curso-3.oculto {
-        transform: translatex(-150px);
+        transform: translateX(-150px);
     }
 
     .t-1.visible, .t-3.visible, .curso-1.visible, .curso-3.visible {
@@ -1530,13 +1540,21 @@ footer a {
         height: auto;
     }
 
+    .contenido-index {
+    overflow-x: clip;
+    }
+
     .container-experiencia {
     height: auto;
     display: grid;
     grid-template-columns: 1fr;
     gap: 50px;
     width: 90%;
-  }
+    }
+
+    .section1, .section2, .section4 {
+    overflow-x: hidden; /* para que si sobre sale algo la pantalla del movil no permita desplazarse a la derecha */
+    }    
 
     /* Estilos a los planes */
 
