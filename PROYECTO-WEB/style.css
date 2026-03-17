@@ -1,18 +1,15 @@
-/*Links de las fuentes*/
-
-/*Monserrat*/
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-/*Inter*/
+/* Links de las fuentes de importación de la Monserrat y la Inter */
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
-
 :root {
+
+    /* Colores generales */
     --color-principal: #121212;
     --color-fondo-hero: #1e1e1e;
-    --color-menu: rgb(18, 18, 18, 0.5);
-    --color-texto: #ffffff;
+    --color-menu: rgba(18, 18, 18, 0.5);
     --color-texto-gris: #cecece;
     --acento-amarillo: #f2ff00;
+    --amarillo-transparente: #f2ff0070;
     --sombra-neon-amarilla:
         0 0 10px var(--acento-amarillo),
         0 0 25px var(--acento-amarillo),
@@ -21,20 +18,25 @@
     --fuente-titulos: 'Montserrat', sans-serif;
     --fuente-textos: 'Inter', sans-serif;
 
-    --texto-base: 1rem;
-    --texto-h1: 4.5rem;
-    --texto-h2: 3.3rem;
-    --texto-h3: 1.75rem;
-    --texto-p: 1.2rem;
-    --texto-pequeno: 0.875rem;
-
+    /* Tamaño de los textos */
+    --texto-h1: 3.6rem;
+    --texto-h2: 2.7rem;
+    --texto-h3: 1.4rem;
+    --texto-h4: 1.15rem;
+    --texto-p: 0.95rem;
+    --texto-pequeno: 0.72rem;
 
     /* Móvil */
-    --texto-base-movil: 1rem;
-    --texto-h1-movil: 2.5rem;
+    --texto-h1-movil: 2.2rem;
     --texto-h2-movil: 2rem;
-    --texto-h3-movil: 1.05rem;
-    --texto-p-movil: 0.7rem;
+    --texto-h3-movil: 1.5rem;
+    --texto-p-movil: 0.65rem;
+
+    /* Tablet */
+    --texto-h1-tablet: 3.1rem;
+    --texto-h2-tablet: 2.3rem;
+    --texto-h3-tablet: 1.25rem;
+    --texto-p-tablet: 0.9rem;
 }
 
 
@@ -49,17 +51,40 @@
 /* Estilos generales de la web*/
 body {
     overflow-x: hidden;
-    font-family: sans-serif;
+    /* si hay algo que se se sale del ancho, se esconde (par que no haya problemas en movil) */
     color: white;
-    background-color: var(--color-principal);
-    background-image: url('./img/cat-han-W_5Eakb1598-unsplash.jpg');
-    background-image: cover;
-    background-size: cover;
+    /* Fondo de toda la pagina animado */
+    background-image: url(./img/andrew-kliatskyi-CTt4F-bGZ34-unsplash.jpg);
+    object-fit: cover;
+    position: relative;
 }
 
+/* capa por encima del body negra transparente */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: -100;
+}
+
+
 /* estilos a todos los h1 */
-h1 {
+h1,
+h2,
+h3,
+h4 {
     font-family: 'Montserrat';
+}
+
+/* estilos a todos los p */
+p,
+span,
+a {
+    font-family: 'Inter';
 }
 
 /* estilos a todos los titulos de las secciones */
@@ -74,8 +99,8 @@ h1 {
     color: var(--color-texto-gris);
 }
 
-/* Estilos a todos los h3 que van antes del titulo de cada sección*/ 
-.encabezados  {
+/* Estilos a todos los h3 que van antes del titulo de cada sección*/
+.encabezados {
     text-transform: uppercase;
     color: var(--acento-amarillo);
     margin-bottom: 0.5%;
@@ -83,29 +108,24 @@ h1 {
     text-align: center;
 }
 
-/* estilos a todos los p */
-p {
-    font-family: 'Inter';
-}
-
 /* estilos a todos los enlaces */
 a {
     text-decoration: none;
 }
 
-
 /* Maquetación general */
 .contenido-index {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 50px;
 }
 
 /* Estilos al nav*/
-
 /* estilos al menu hamburguesa */
 .svg-menu-hamburguesa {
-    display: none; /* en la versión escritorio no quiero que se vea */
+    display: none;
+    /* en la versión escritorio no quiero que se vea */
 }
 
 .svg-menu-hamburguesa-cerrar {
@@ -115,26 +135,25 @@ a {
 /* Estilos a la imagen del logo del menu*/
 .logo {
     display: inline-block;
-    width: 130px;
-    height: 80px;
+    width: 110px;
+    height: 68px;
     clip-path: circle(37.7% at 49% 51%);
     /* forma de circulo */
-
+    transition: 0.5s all ease;
 }
 
 .logo:hover {
-    transition: 0.5s;
-    transform: scale(1.2);
+    transform: scale(1.1);
     /* le hacemos que crezca */
-    transition-duration: 0.5s;
-    /* la duración del transform*/
 }
 
-
 .container-menu {
-    position: sticky; /* lo ponemos que este pegajoso */
-    top: 0; /* lo ponemos anclado arriba del todo de la web*/
-    z-index: 1000; /* y lo ponemos para que este siempre por encima de los demas elementos*/
+    position: sticky;
+    /* lo ponemos que este pegajoso */
+    top: 0;
+    /* lo ponemos anclado arriba del todo de la web*/
+    z-index: 1000;
+    /* y lo ponemos para que este siempre por encima de los demas elementos*/
     border-radius: 20px;
 }
 
@@ -149,28 +168,25 @@ a {
     border-radius: 0px 0 25px 25px;
     /* radio del borde de la esquina izq y derecha*/
     border-bottom: solid var(--acento-amarillo) 0.5px;
-    animation: aparecerArriba 1.5s ease;
-
+    animation: aparecerArriba 0.7s ease-in;
 }
 
-/* Animacion de entrada para el texto del hero */
+/* Animacion de entrada para el menu */
 @keyframes aparecerArriba {
     from {
         opacity: 0;
         transform: translateY(-120px);
-        /* definimos que su posicion inicial sea con la opcidad 0 y desde -150px en el eje x (horizontal)*/
     }
 
     to {
         opacity: 1;
         transform: translateY(0px);
-        /* definimos que su posicion final es con la opcidad 1 y eje x 0 */
     }
 }
 
 /* Estilos a la lista del menu*/
 .menu ul {
-    font-size: 1.35rem;
+    font-size: 1.05rem;
     list-style-type: none;
     display: flex;
     gap: 60px;
@@ -179,13 +195,20 @@ a {
 /* Estilos a cada uno de los elementos de la lista anterior*/
 .menu ul li {
     border: solid 1px var(--acento-amarillo);
-    padding: 13px 17px;
     border-radius: 20px;
     transition: all 0.3s linear;
 }
 
+/* le damos estilos al enlace (a) para que el enlace funcione tanto al hacer clic en lo alto del texto como en el boton */
+.menu ul li a {
+    display: block;
+    padding: 13px 17px;
+    width: 100%;
+    height: 100%;
+}
+
 .boton-importante {
-    background-color: var(--acento-amarillo);
+    background-color: var(--acento-amarillo) !important;
 }
 
 /* estilos al pasar el cursor al los elementos del menu */
@@ -199,12 +222,12 @@ a {
 
 /* Estilos para el li en el que el usuario se encuentre en dicha página*/
 .activo {
-    color: rgb(219, 219, 219) !important;
-    text-decoration: underline !important;
+    background-color: var(--amarillo-transparente);
 }
 
 /* Estilos a los enlaces del menu */
-.pag-inicio, .pag-servicios {
+.pag-inicio,
+.pag-servicios {
     color: white;
     font-weight: bold;
     text-decoration: none;
@@ -216,18 +239,19 @@ a {
     font-weight: bold;
 }
 
+
 /* Estilos al la seccion hero*/
 .hero {
     margin: -10px;
     background-color: #1e1e1e;
     background: linear-gradient(135deg, #1e1e1e 60%, black 100%);
-    height: 100vh;
+    /* degradado que acaba abajo a la derecha */
+    min-height: 100vh; /* ocupa este minimo y evitamos que cuando se haga zoom se vaya comiendo el clip-path a la imagen por abajo*/
     padding: 30px 10px 80px 0px;
     display: grid;
     grid-template-columns: 1.3fr 1fr;
     place-items: center;
-    clip-path: polygon(50% 0%, 100% 0, 100% 35%, 100% 90%, 87% 93%, 51% 100%, 19% 95%, 0 92%, 0% 35%, 0 0);
-
+    clip-path: polygon(50% 0%, 100% 0, 100% 35%, 100% 93%, 80% 96%, 50% 100%, 23% 96%, 0 93%, 0% 35%, 0 0);
 }
 
 /* Animacion de entrada para el texto del hero */
@@ -235,13 +259,11 @@ a {
     from {
         opacity: 0;
         transform: translateX(-150px);
-        /* definimos que su posicion inicial sea con la opcidad 0 y desde -150px en el eje x (horizontal)*/
     }
 
     to {
         opacity: 1;
         transform: translateX(0px);
-        /* definimos que su posicion final es con la opcidad 1 y eje x 0 */
     }
 }
 
@@ -253,7 +275,6 @@ a {
     /* duración de la animación definida antes */
 }
 
-
 /* Estilos al h1 de la sección hero */
 .texto-hero h1 {
     font-size: var(--texto-h1);
@@ -262,8 +283,7 @@ a {
 
 /* Estilos al parrafo de la sección hero */
 .texto-hero p {
-    font-size: 1.8rem;
-
+    font-size: 1.4rem;
 }
 
 /* estilos al boton del hero */
@@ -279,9 +299,8 @@ a {
     border-radius: 20px;
     padding: 15px 25px;
     color: black;
-    font-family: var(--fuente-textos);
     font-weight: bold;
-    font-size: 1.5rem;
+    font-size: 1.15rem;
     margin-top: 50px;
     transition: 0.5s all ease;
 }
@@ -307,13 +326,11 @@ a {
     from {
         opacity: 0;
         transform: translateX(150px);
-        /* definimos que su posicion inicial sea con la opcidad 0 y desde 150px en el eje x (horizontal)*/
     }
 
     to {
         opacity: 1;
         transform: translateX(0px);
-        /* definimos que su posicion final es con la opcidad 1 y eje x 0 */
     }
 }
 
@@ -332,21 +349,7 @@ a {
 }
 
 
-/* Estilos section1 */
-
-/* estilos para la animacion al hacer scroll    */
-
-.container-titulo-section1.oculto {
-    opacity: 0;
-    transform: translateY(-150px);
-    transition: 0.5s all ease;
-}
-
-.container-titulo-section1.visible {
-    opacity: 1;
-    transform: translateY(0);       
-}
-
+/* SECTION 1 - Nuestro Método */
 
 /* estilos para la animacion de las tarjetas*/
 
@@ -376,7 +379,7 @@ a {
     transform: translateY(0);
 }
 
-/* tarjeta 2 */
+/* tarjeta 3 */
 .t-3.oculto {
     opacity: 0;
     transform: translateX(150px);
@@ -389,10 +392,10 @@ a {
     transform: translateX(0);
 }
 
-
 /* Estilos a la seccion 1 y 4*/
-.section1, .section4 {
-    margin-top: 5%;
+.section1,
+.section4 {
+    margin-top: 2%;
     text-align: center;
     height: auto;
 }
@@ -403,69 +406,432 @@ a {
 }
 
 /* Estilos al contenedor de las tarjetas de la seccion 1 y 4 */
-.tarjetas, .container-experiencia {
+.tarjetas,
+.container-experiencia {
     width: 80%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     margin: 5% auto;
 }
 
-.container-texto-experiencia {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
 /* Estilos a todas las tarjetas de la seccion1 y de la seccion 4 */
-.tarjeta, .tarjeta-experiencia {
+.tarjeta,
+.tarjeta-experiencia {
     background-color: var(--color-fondo-hero);
     padding: 30px 25px;
-    margin: 0 auto; /* centramos las tarjetas*/
+    margin: 0 auto;
+    /* centramos las tarjetas*/
     width: 80%;
     border: solid 2px gray;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* justificación vertical */
-    align-items: center; /* centramos horizontalmente */
+    justify-content: space-between;
+    /* justificación vertical */
+    align-items: center;
+    /* centramos horizontalmente */
     gap: 25px;
     border-radius: 30px;
     transition: all 1s ease;
 }
 
-.tarjeta svg, .tarjeta-experiencia svg {
+.tarjeta svg,
+.tarjeta-experiencia svg {
     fill: var(--acento-amarillo);
     background-color: transparent;
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
 }
 
-
-.tarjeta:hover, .tarjeta-experiencia:hover {
+.tarjeta:hover,
+.tarjeta-experiencia:hover {
     transform: scale(1.1);
     border: solid 2px var(--acento-amarillo);
     transition: 0.5s;
 }
 
-.tarjeta h3, .tarjeta-experiencia h3 {
+.tarjeta h3,
+.tarjeta-experiencia h3 {
     font-size: var(--texto-h3);
-    font-family: var(--fuente-titulos);
     text-align: center;
     color: white;
 }
 
-.tarjeta p, .tarjeta-experiencia p {
-    font-size: 1.2rem;
+.tarjeta p,
+.tarjeta-experiencia p {
+    font-size: 0.95rem;
     text-align: center;
     color: var(--color-texto-gris);
 }
 
 
-/* Estilos a las seccion 5*/
+/* SECTION 2 - Servicios */
 
-.section5 {
+/* estilos a la seccion 2*/
+.section2 {
+    padding: 2% 0;
     background-color: var(--color-fondo-hero);
+    text-align: center;
+}
+
+.section2 img {
+    margin: 0 auto;
+    border-radius: 20px;
+}
+
+.section2 h3 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.section2 hr {
+    width: 55%;
+    border: solid 2px gray;
+    margin-bottom: 20px;
+}
+
+/* Estilos a Servicios */
+
+.tarjetas-servicios {
+    max-width: 85%;
+    margin: 2% auto;
+    display: grid;
+    gap: 50px;
+    /* lo ponemos que sean 3 columnas de 2 filas */
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+}
+
+/* Estilos al servicio de las asesorias */
+.servicio-asesorias {
+    width: 80%;
+    margin: 0 auto;
+    grid-column: 1 / -1;
+    /* lo ponemos que ocupe de la primera hasta la utima columna del contenedor padre */
+    display: flex;
+    gap: 2rem;
+    justify-content: space-around;
+    align-items: center;
+    /* alineacion vertical */
+    background-color: var(--color-fondo-hero);
+    border: solid 1px gray;
+    border-radius: 20px;
+    transition: 0.3s all ease;
+    /* transición para que cuando se vuelva a su estado iniciar depsues del hover */
+}
+
+.servicio-asesorias:hover {
+    border: solid 1px var(--acento-amarillo);
+    transition: 0.3s;
+}
+
+.servicio-asesorias img {
     width: 100%;
-    padding: 5% 0 ;
+    height: 500px;
+    max-height: 500px;
+    border-radius: 25px;
+}
+
+/* estilos al texto de la tarjet del serivcio de la asesoria */
+.servicio-tarjeta-texto {
+    margin-right: 3%;
+    text-align: right;
+    width: 50%;
+}
+
+.servicio-tarjeta-texto h3 {
+    font-size: 2rem;
+    text-align: right;
+}
+
+.servicio-tarjeta-texto hr {
+    margin-left: auto;
+}
+
+.servicio-tarjeta-texto p {
+    font-size: var(--texto-p);
+    margin-bottom: 3%;
+    color: var(--color-texto-gris);
+}
+
+/* Estilos a todas las trajtas de los 3 cursos */
+.tarjeta-curso {
+    background-color: var(--color-fondo-hero);
+    border: solid 2px gray;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: hidden;
+    /* para que luego cuando ponga el hover a la imagen de dentro, esta no se salga de la tarjeta */
+    transition: 0.5s all ease;
+}
+
+.tarjeta-curso img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center 28%;
+    border-radius: 25px 25px 0 0;
+    transition: 0.5s all ease;
+}
+
+.curso-3 img {
+    object-position: center;
+}
+
+/* Estilos para cuando se pase el cursor por la tarjeta cambie la imagen*/
+.tarjeta-curso:hover img {
+    transform: scale(1.05);
+    transition: 0.3s ease;
+}
+
+.tarjeta-curso:hover {
+    border: solid 2px var(--acento-amarillo);
+    transition: 0.3s ease;
+}
+
+/* Estilos al texto de las tarjetas de los cursos*/
+.tarjeta-texto-curso {
+    padding: 20px 40px;
+    text-align: left;
+}
+
+.tarjeta-texto-curso h3 {
+    text-align: left;
+    font-size: var(--texto-h3);
+    margin-bottom: 5%;
+}
+
+.tarjeta-texto-curso p {
+    font-size: var(--texto-p);
+    color: var(--color-texto-gris);
+}
+
+
+/* Estilo al contenedor de "info-curso" de los cursos que son los modulos y la duracion */
+.info-cuso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5%;
+}
+
+/* Estilos a los SVG de los 3 cursos */
+.tarjeta-texto-curso svg {
+    width: 30px;
+    height: 30px;
+    fill: gray;
+}
+
+/* estilos a los segundos SVG de los 3 cursos */
+.tarjeta-texto-curso svg:last-of-type {
+    margin-left: 10%;
+}
+
+/* Estilos a todos los contenedores de las tarjetas de Precio y Boton */
+.precioBoton-curso {
+    margin-top: 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilos a los precios de todos los cursos */
+.precio-curso {
+    font-weight: bold;
+}
+
+.precio-curso p {
+    color: var(--acento-amarillo);
+    font-size: 1.4rem;
+}
+
+.precio-curso span {
+    color: var(--color-texto-gris);
+    font-size: var(--texto-p);
+    text-decoration: line-through;
+    /* decoración de tachado */
+}
+
+/* Estilos para los efectos de scroll */
+
+/* curso 1 */
+.curso-1.oculto {
+    opacity: 0;
+    transform: translateX(-150px);
+    transition: 2s all ease;
+    transition-delay: 0.1s;
+}
+
+.curso-1.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* curso 2 */
+.curso-2.oculto {
+    opacity: 0;
+    transform: translateY(-150px);
+    transition: 2s all ease;
+    transition-delay: 0.1s;
+}
+
+.curso-2.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* curso 3 */
+.curso-3.oculto {
+    opacity: 0;
+    transform: translateX(150px);
+    transition: 1s all ease;
+    transition-delay: 0.1s;
+}
+
+.curso-3.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Estilos a todos los botones de los servicios (a)*/
+
+
+.servicio-tarjeta-boton a {
+    display: block;
+    /* para que se pueda hacer clic en todo el boton y no solo en el "Texto" */
+    font-size: var(--texto-p);
+    color: black;
+    font-weight: bold;
+    background-color: var(--acento-amarillo);
+    border: 1px solid var(--acento-amarillo);
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 20px;
+    transition: 0.5s all ease;
+}
+
+.servicio-tarjeta-boton a:hover {
+    transform: rotate(2deg) scale(1.05);
+    transition: 0.3s;
+}
+
+/* SECTION 3 - Testimonios / Carrusel */
+
+/* Estilos a los testimonios */
+.section3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5%;
+}
+
+.section3 h2 {
+    font-size: var(--texto-h2);
+    margin-bottom: 3%;
+}
+
+/* estilos al nombre de cada persona del cambio fisico */
+.testimoniosNombre {
+    margin-top: 2%;
+    font-size: 2rem;
+}
+
+.carrusel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    width: 70%;
+    margin: 0 auto;
+}
+
+.carrusel-ventana {
+    overflow: hidden;
+    /* oculta los slides que no toca */
+}
+
+.carrusel-testimonios {
+    display: flex;
+    transition: transform 0.5s ease;
+    /* animación del movimiento */
+}
+
+.img-cambiosFisicos {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--acento-amarillo);
+    border-radius: 20px;
+    background-color: var(--color-fondo-hero);
+    min-width: 100%;
+    /* que ocupe como minimo el 100% para que solo se vea 1 imagen en el carrusel */
+}
+
+.img-cambiosFisicos img {
+    background-color: var(--acento-amarillo);
+    border-radius: 10px;
+    width: 70%;
+    height: 70%;
+    object-fit: cover;
+    /* ajusta las imagenes sin deformarlas */
+}
+
+/* estilos a los botones del carrusel*/
+.carrusel-btn {
+    background-color: var(--acento-amarillo);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.3s;
+    padding: 10px;
+}
+
+.carrusel-btn svg {
+    width: 30px;
+    height: 30px;
+}
+
+.carrusel-btn:hover {
+    transform: scale(1.1);
+}
+
+
+/* SECTION 4 - Mi Experiencia */
+
+/* Estilos a la seccion de "Mi Experiencia" */
+.section4 {
+    width: 100%;
+    padding-top: 2%;
+    padding-bottom: 0;
+    background-color: var(--color-fondo-hero);
+}
+
+.container-texto-experiencia {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: var(--color-fondo-hero);
+}
+
+.container-texto-experiencia h3 {
+    font-size: 2rem;
+}
+
+.container-texto-experiencia p {
+    font-size: 1.15rem;
+}
+
+
+/* SECTION 5 - Planes / Precios */
+
+/* Estilos a las seccion 5*/
+.section5 {
+    width: 100%;
+    padding: 2% 0;
     height: auto;
     display: flex;
     flex-direction: column;
@@ -480,14 +846,16 @@ a {
 
 /* Estilos a los 3 planes */
 .planes {
-    margin-top: 3.5%;
+    margin-top: 5%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     text-align: center;
-    gap: 5%;
+    gap: 5rem;
 }
 
-.plan-1, .plan-2, .plan-3 {
+.plan-1,
+.plan-2,
+.plan-3 {
     background-color: var(--color-fondo-hero);
     padding: 40px 20px;
     border: solid 1px grey;
@@ -499,9 +867,9 @@ a {
     /* transición para cuando se deje de pasar el cursor*/
 }
 
-
 /* estilos al pasar el cursor a los div de los planes*/
-.plan-1:hover, .plan-3:hover {
+.plan-1:hover,
+.plan-3:hover {
     transform: scale(1.03);
     /* para que crezca */
     box-shadow: var(--acento-amarillo) 0px 0px 10px 8px;
@@ -513,20 +881,19 @@ a {
 /* estilos a los h3 de todas los div */
 .planes div h3 {
     text-transform: uppercase;
-    font-size: 2.5rem;
+    font-size: 2rem;
     margin-bottom: 10px;
-    font-family: var(--texto-h3);
 }
 
 /* estilos a los h4 de todas los div */
 .planes div h4 {
-    font-size: 2.8rem;
+    font-size: 2.2rem;
     margin-bottom: 10px;
 }
 
 /* estilos al precio de todas los div */
 .precio {
-    font-size: 3.5rem;
+    font-size: 2.8rem;
     color: var(--acento-amarillo);
     /* sombras modo neon */
     text-shadow:
@@ -568,11 +935,10 @@ a {
     background-color: transparent;
     font-weight: bold;
     color: white;
-    font-size: 1.3rem;
+    font-size: 1rem;
     border: solid 1px var(--acento-amarillo);
     border-radius: 20px;
     transition: 0.5s all linear;
-    /* animacion para cuando se deje de pasar el raton, y la ponemso que sea lineal durante la animación */
     cursor: pointer;
 }
 
@@ -581,369 +947,44 @@ a {
     background-color: var(--acento-amarillo);
     color: black;
     transform: scale(1.05) rotate(-2deg);
-    /* le ponemos que crezca un poco y que rote un poco hacia la izquierda*/
     transition: 0.3s;
 }
 
 /* Estilos al Plan 2 (trimestral) */
-
 .plan-2 {
-    position: relative; /* srive para que lo tome de referencia un contenedor hijo suyo que tenga position absolute*/
+    position: relative;
+    /* srive para que lo tome de referencia un contenedor hijo suyo que tenga position absolute*/
     transform: scale(1.1);
     border: 2px solid var(--acento-amarillo);
 }
 
 .etiqueta-plan {
     font-family: var(--fuente-textos);
-    position: absolute; /* su posición es flotante respecto al relative de su padre */
-    top: -2.5%; /* esto hace que el span se pongo encima del borde de la tarjeta*/
+    position: absolute;
+    /* su posición es flotante respecto al relative de su padre */
+    top: -2.5%;
+    /* esto hace que el span se pongo encima del borde de la tarjeta*/
     left: 50%;
-    transform: translateX(-50%); /* centrado horizontal */
+    transform: translateX(-50%);
+    /* centrado horizontal */
     background-color: var(--acento-amarillo);
     color: black;
     font-weight: bold;
     padding: 5px 15px;
     border-radius: 20px;
-    font-size: 1rem;
+    font-size: 0.8rem;
 }
 
 .plan-2:hover {
     box-shadow: var(--acento-amarillo) 0px 0px 10px 8px
 }
 
-/* estilos a la sección 2*/
 
-.section2 {
-    text-align: center;
-}
-
-.section2 img {
-    width: 500px;
-    height: 450px;
-    max-width: 100%;
-    border-radius: 25px;
-}
-
-.section2 h3 {
-    text-align: center;
-    margin-bottom: 5px;
-}
-
-.section2 hr {
-    width: 55%;
-    border: solid 2px gray;
-    margin-bottom: 20px;
-}
-
-/* Estilos a Servicios */
-
-.tarjetas-servicios {
-    width: 85%;
-    margin: 2% auto;
-    display: grid;
-    gap: 50px;
-    /* lo ponemos que sean 3 columnas de 2 filas */
-    grid-template-columns: repeat(3, 1fr); 
-    grid-template-rows: auto auto;
-}
-
-/* Estilos al servicio de las asesorias */
-.servicio-asesorias {
-    width: 80%;
-    margin: 0 auto;
-    grid-column: 1 / -1; /* lo ponemos que ocupe de la primera hasta la utima columna del contenedor padre */
-    display: flex; 
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center; /* alineacion vertical */
-    background-color: var(--color-fondo-hero);
-    border: solid 1px gray;
-    border-radius: 20px;
-    transition: 0.3s all ease; /* transición para que cuando se vuelva a su estado iniciar depsues del hover */
-}
-
-.servicio-asesorias:hover {
-    border: solid 1px var(--acento-amarillo);
-    transition: 0.3s;
-}
-
-/* estilos al texto de la tarjet del serivcio de la asesoria */
-.servicio-tarjeta-texto {
-    text-align: right;
-    width: 50%;
-}
-
-.servicio-tarjeta-texto h3 {
-    font-size: 2.5rem;
-    text-align: right;
-}
-
-.servicio-tarjeta-texto hr {
-    margin-left: auto;
-}
-
-.servicio-tarjeta-texto p {
-    font-size: var(--texto-p);
-    margin-bottom: 3%;
-    color: var(--color-texto-gris);
-}
-
-
-/* Estilos a todas las trajtas de los 3 cursos */
-.tarjeta-curso {
-    background-color: var(--color-fondo-hero);
-    border:  solid 2px gray;
-    border-radius: 25px;
-    display: flex;
-    flex-direction: column;
-    justify-content: safe;
-    gap: 20px;
-    overflow: hidden; /* para que luego cuando ponga el hover a la imagen de dentro, esta no se salga de la tarjeta */
-    transition: 0.5s all ease;
-} 
-
-.tarjeta-curso img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 25px 25px 0 0;
-    transition: 0.5s all ease;
-}
-
-/* Estilos para cuando se pase el cursor por la tarjeta cambie la imagen*/
-.tarjeta-curso:hover img {
-    transform: scale(1.05);
-    transition: 0.3s ease;
-}
-
-.tarjeta-curso:hover {
-    border:  solid 2px var(--acento-amarillo);
-    transition: 0.3s ease;
-}
-
-/* Estilos al texto de las tarjetas de los cursos*/
-
-.tarjeta-texto-curso {
-    padding: 20px 40px;
-    text-align: left;
-}
-
-.tarjeta-texto-curso h3 {
-    text-align: left;
-    font-size: var(--texto-h3);
-    margin-bottom: 5%;
-}
-
-.tarjeta-texto-curso p {
-    font-size: var(--texto-p);
-    color: var(--color-texto-gris);
-}
-
-
-/* Estilo al contenedor de "info-curso" de los cursos que son los modulos y la duracion */
-.info-cuso {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 5%;
-}
-
-/* Estilos a los SVG de los 3 cursos */
-.tarjeta-texto-curso svg {
-    width: 30px;
-    height: 30px;
-    fill: gray;
-}
-
-/* estilos a los segundos SVG de los 3 cursos */
-.tarjeta-texto-curso svg:last-of-type {
-    margin-left: 10%;
-}
-
-/* Estilos a todos los contenedores de las tarjetas de Precio y Boton */
-
-.precioBoton-curso {
-    margin-top: 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-/* Estilos a los precios de todos los cursos */
-
-.precio-curso {
-    font-weight: bold;
-}
-
-
-.precio-curso p {
-    color: var(--acento-amarillo);
-    font-size: 1.8rem;
-}
-
-.precio-curso span {
-    color: var(--color-texto-gris);
-    font-size: var(--texto-p);
-    text-decoration: line-through; /* decoración de tachado */
-}
-
-
-/* Estilos para los efectos de scroll */
-
-/* curso 1 */
-.curso-1.oculto {
-    opacity: 0;
-    transform: translateX(-150px);
-    transition: 2s all ease;
-    transition-delay: 0.1s;
-}
-
-.curso-1.visible {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-/* tarjeta 2 */
-.curso-2.oculto {
-    opacity: 0;
-    transform: translateY(-150px);
-    transition: 2s all ease;
-    transition-delay: 0.1s;
-}
-
-.curso-2.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* tarjeta 2 */
-.curso-3.oculto {
-    opacity: 0;
-    transform: translateX(150px);
-    transition: 1s all ease;
-    transition-delay: 0.1s;
-}
-
-.curso-3.visible {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-
-
-
-/* Estilos a todos los botones de los servicios (a)*/
-.servicio-tarjeta-boton {
-    background-color: var(--acento-amarillo);
-    border: 1px solid var(--acento-amarillo);
-    display: inline-block;
-    padding: 10px 20px;
-    border-radius: 20px;
-    transition: 0.5s all ease;
-}
-.servicio-tarjeta-boton a {
-    font-size: var(--texto-p);
-    color: black;
-    font-weight: bold;
-}
-
-.servicio-tarjeta-boton:hover {
-    transform: rotate(2deg) scale(1.05);
-    transition: 0.3s;
-}
-
-
-/* Estilos a los testimonios */
-.section3 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5%;
-}
-
-.section3 h2 {
-    font-size: var(--texto-h2);
-    margin-bottom: 3%;
-
-}
-
-/* estilos al nombre de cada persona del cambio fisico */
-.testimoniosNombre {
-    margin-top: 2%;
-    font-size: 2.5rem;
-}
-
-.carrusel {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    width: 70%;
-    margin: 0 auto;
-}
-
-.carrusel-ventana {
-    overflow: hidden; /* oculta los slides que no toca */
-}
-
-.carrusel-testimonios {
-    display: flex;
-    transition: transform 0.5s ease; /* animación del movimiento */
-}
-
-.img-cambiosFisicos {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border: 2px solid var(--acento-amarillo);
-    border-radius: 20px;
-    background-color: var(--color-fondo-hero);
-    min-width: 100%; /* que ocupe como minimo el 100% para que solo se vea 1 imagen en el carrusel */
-}
-
-.img-cambiosFisicos img {
-    background-color: var(--acento-amarillo);
-    border-radius: 10px;
-    width: 70%;
-    height: 70%;
-    object-fit: cover; /* ajusta las imagenes sin deformarlas */
-}
-
-/* estilos a los botones del carrusel*/
-.carrusel-btn {
-    background-color: var(--acento-amarillo);
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: 0.3s;
-    padding: 10px;
-}
-
-.carrusel-btn svg {
-    width: 30px;
-    height: 30px;
-}
-
-.carrusel-btn:hover {
-    transform: scale(1.1);
-}
-
-/* Estilos a la seccion de "Mi Experiencia" */
-
-.container-texto-experiencia h3 {
-    font-size: 2.5rem;
-}
-
-.container-texto-experiencia p {
-    font-size: 1.5rem;
-}
-/* Estilos a la Secciónd de Preguntas Frecuentes */
+/* SECTION 6 - Preguntas Frecuentes*/
 
 .section6 {
-    width: 85%;
+    background-color: var(--color-fondo-hero);
+    width: 100%;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -951,14 +992,14 @@ a {
     align-items: center;
 }
 
-/* Estilos al titulo de la seccion 5*/
+/* Estilos al titulo de la seccion 6*/
 .titulo-section6 {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* Estilos al svg de la seccion 5*/
+/* Estilos al svg de la seccion 6*/
 .titulo-section6 svg {
     margin: 0 auto;
     width: 80px;
@@ -967,7 +1008,7 @@ a {
 
 /* estilos a todas las preguntas de toda la seccion */
 .preguntas {
-    width: 80%;
+    width: 70%;
     margin-top: 3%;
     display: flex;
     flex-direction: column;
@@ -984,7 +1025,6 @@ a {
 /* Estilos a los h3 de todos los titulos de preguntas */
 .titulo-preguntas h3 {
     font-size: var(--texto-h3);
-
 }
 
 /* Estilos a todos los titulos de todas las preguntas "¿...?"*/
@@ -997,8 +1037,6 @@ a {
     padding: 10px 20px;
     border-radius: 20px;
     transition: 0.2s all linear;
-    /* para que cuando se deje de pasar el cursor vuelva a su estado original con animación lineal en todo el mocimiento*/
-
 }
 
 .titulo-preguntas:hover {
@@ -1016,7 +1054,7 @@ a {
 
 /* Estilos al icono +*/
 .icono-acordeon {
-    font-size: 2.5rem;
+    font-size: 2rem;
 }
 
 /* Estilos a las respuestas antes de darle a mostrar*/
@@ -1038,50 +1076,18 @@ a {
     display: block;
 }
 
-
-/* ESTILOS DEL AVISO LEGAL*/
-
-.header-legal {
-    background-color: var(--color-fondo-hero);
-    margin-bottom: 5%;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    padding: 20px;
+/* Estilos generales a las secciones que tienen el fondo de color gris */
+.section2,
+.section4,
+.section6 {
+    padding: 2% 0;
 }
 
-.header-legal h1 {
-    font-size: var(--texto-h1);
-}
-
-.contenido-legal {
-    width: 90%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-}
-
-.contenido-legal p, .contenido-legal ul {
-    color: rgb(216, 216, 216);
-    font-size: var(--texto-p);
-    font-family: var(--fuente-textos);
-}
-
-.contenido-legal ul {
-    margin: 1% 4%;
-}
-
-.contenido-legal h2 {
-    margin-bottom: 1%;
-    font-size: 2rem;
-}
-
+/* CTA*/
 
 /* Estilos al CTA "¿Listo para empezar una vez por todas?"*/
-
 .cta {
+    width: 100%;
     background-color: var(--acento-amarillo);
     box-shadow:
         0 0 10px var(--acento-amarillo),
@@ -1105,17 +1111,16 @@ a {
     text-align: center;
 }
 
-.cta button {
+.cta a {
     padding: 15px 25px;
     border: solid 3px var(--acento-amarillo);
     background-color: black;
     border-radius: 20px;
 }
 
-
-.cta button a {
+.cta a {
     color: var(--acento-amarillo);
-    font-size: 1.5rem;
+    font-size: 1.15rem;
     font-weight: bold;
 }
 
@@ -1134,22 +1139,19 @@ a {
     }
 }
 
-.cta button {
+.cta a {
     animation: cta-animation 2s infinite;
-
 }
 
+
+/* BOTÓN VOLVER ARRIBA */
 
 /* Estilos al boton para volver arriba de la página */
 #btn-arriba {
     position: fixed;
-    /* no ponemos fijado para ponerlo abajo a la derecha */
     bottom: 30px;
-    /* margin abajo */
     right: 30px;
-    /* margin right */
     z-index: 1000;
-    /* lo ponemos por encima de todos los elementos de la web */
     background-color: var(--acento-amarillo);
     padding: 10px;
     width: 70px;
@@ -1157,14 +1159,9 @@ a {
     border: solid 3px black;
     border-radius: 20px;
     cursor: pointer;
-
-    /* Lo ocultamos para que aparezca lo que hemos hecho en js */
     opacity: 0;
-    /* lo ponemos en opacidad 0 para que no se vea */
     visibility: hidden;
-    /* evita que se clique el botón si es invisible */
     transition: all 0.3s linear;
-    /* para que aparezca suavemente */
 }
 
 /* estilos al pasar el cursor por el boton */
@@ -1179,38 +1176,155 @@ a {
 }
 
 
-/* ESTILOS A LA PÁGINA FORMULARIO */
+/* FOOTER */
 
-.header-formulario {
+/* Estilos al footer */
+footer {
+    padding: 80px 0 25px;
     background-color: var(--color-fondo-hero);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    clip-path: polygon(50% 30%, 100% 13%, 100% 35%, 100% 70%, 100% 100%, 50% 100%, 0 100%, 0% 70%, 0% 35%, 0 13%);
+}
+
+footer h2 {
+    text-align: left;
+}
+
+/* estilos al contendor de lso iconos de las redes sociales */
+.rrss {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+/* estilos a cada uno de los iconos */
+.redes-sociales {
+    gap: 20px;
+    width: 32px;
+    height: 32px;
+    fill: white;
+    transition: 0.3s all ease;
+}
+
+.redes-sociales:hover {
+    fill: var(--acento-amarillo);
+    transform: translateY(-5px);
+}
+
+footer ul {
+    list-style-type: none;
+    display: flex;
+    gap: 20px;
+}
+
+footer p {
+    font-size: var(--texto-p);
+}
+
+footer a {
+    color: var(--acento-amarillo);
+}
+
+footer a:hover {
+    color: var(--color-texto-gris);
+}
+
+
+/* ESTILOS DEL AVISO LEGAL*/
+
+.header-legal {
+    background-color: var(--color-fondo-hero);
+    margin-bottom: 5%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px;
+}
+
+.header-legal h1 {
+    font-size: var(--texto-h1);
+}
+
+.contenido-legal {
+    background-color: var(--color-fondo-hero);
+    box-shadow: 0px 0px 16px 2px var(--color-texto-gris);
+    padding: 5%;
+    width: 60%;
+    border-radius: 10px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.contenido-legal h3 {
+    font-size: var(--texto-h3);
+    margin-top: 2%;
+}
+
+.contenido-legal h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1%;
+}
+
+.contenido-legal p,
+.contenido-legal ul {
+    color: rgb(216, 216, 216);
+    font-size: var(--texto-p);
+    font-family: var(--fuente-textos);
+}
+
+.contenido-legal ul {
+    margin: 1% 4%;
+}
+
+
+/* Estilos al boton de volver a la página de inicio */
+.btn-volver-inicio a {
+    font-weight: bold;
+    color: var(--acento-amarillo);
+    font-size: var(--texto-p);
+    transition: 0.3s all ease;
+}
+
+.btn-volver-inicio a:hover {
+    color: var(--color-texto-gris);
+    text-decoration: underline;
+}
+
+/* ESTILOS A LA PÁGINA FORMULARIO */
+.hero-formulario {
+    background: radial-gradient(circle, rgba(18, 18, 18, 1) 0%, rgba(30, 30, 30, 1) 100%);
+    /* fondo con un degradado sacado de "https://cssgradient.io/ */
     width: 100%;
-    height: 75vh;
+    height: 85vh;
     text-align: center;
     display: flex;
     justify-content: center;
     flex-direction: column;
     align-items: center;
+    clip-path: polygon(50% 0%, 100% 0, 100% 35%, 100% 93%, 80% 96%, 50% 100%, 23% 96%, 0 93%, 0% 35%, 0 0);
 }
 
-.intro-formulario {
-    width: 80%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.intro-formulario h1 {
+.hero-formulario h1 {
     font-size: var(--texto-h1);
 }
 
-.intro-formulario h3 {
+.hero-formulario h3 {
     font-size: var(--texto-h3);
 }
 
-/* Estilos a todo el contenido de la pagina formulario */
+.hero-formulario p {
+    margin-top: 1%;
+    font-size: var(--texto-p);
+}
 
-.contenido-formulario{
+/* Estilos a todo el contenido de la pagina formulario */
+.contenido-formulario {
     margin-top: 5%;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1221,11 +1335,19 @@ a {
 
 .contenido-formulario img {
     width: 80%;
+    border-radius: 20px;
+    border: solid 2px var(--acento-amarillo);
+    transition: 0.5s all ease-in;
 }
 
-/* Estilos al formulario */
-/* estilos a su contenedor */
+.contenido-formulario img:hover {
+    box-shadow: var(--sombra-neon-amarilla);
+}
 
+
+
+
+/* Estilos al formulario */
 .container-formulario {
     background-color: var(--color-fondo-hero);
     border-radius: 20px;
@@ -1248,13 +1370,13 @@ a {
 #miFormulario {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 20px;
 }
 
 .campos {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 3px;
 }
 
 .mensaje-info-formulario {
@@ -1263,9 +1385,13 @@ a {
     color: var(--color-texto-gris);
 }
 
-
 /* estilos a todos los inputs, select y text areas tanto en normal como cuando esta válido*/
-.container-formulario input, .container-formulario select, .container-formulario textarea, .container-formulario input:valid, .container-formulario select:valid, .container-formulario textarea:valid {
+.container-formulario input,
+.container-formulario select,
+.container-formulario textarea,
+.container-formulario input:valid,
+.container-formulario select:valid,
+.container-formulario textarea:valid {
     background-color: black;
     width: 100%;
     color: var(--color-texto-gris);
@@ -1276,22 +1402,25 @@ a {
 }
 
 /* estilos a todos los placeholders*/
-.container-formulario input::placeholder, .container-formulario select::placeholder, .container-formulario textarea::placeholder {
+.container-formulario input::placeholder,
+.container-formulario select::placeholder,
+.container-formulario textarea::placeholder {
     color: gray;
     font-size: var(--texto-p);
-    
 }
 
 /* estilos a todos los inputs, selects y textareas cuando se hace clic en el*/
-.container-formulario input:focus, .container-formulario select:focus, .container-formulario textarea:focus {
-    outline: none; /* quita el border predeterminado del navegador */
+.container-formulario input:focus,
+.container-formulario select:focus,
+.container-formulario textarea:focus {
+    outline: none;
+    /* quita el border predeterminado del navegador */
     border-color: var(--acento-amarillo);
 }
 
 /* Estilos al boton de enviar */
 .btn-formulario {
     text-align: center;
-
 }
 
 .btn-formulario button {
@@ -1301,7 +1430,7 @@ a {
     border: none;
     padding: 20px 40px;
     font-family: var(--fuente-titulos);
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: bold;
     cursor: pointer;
     transition: 0.5s all ease;
@@ -1314,123 +1443,522 @@ a {
     transition: 0.3s all ease;
 }
 
-.error-mensaje {
-    display: none;
-    color: red;
-    font-size: 1.5rem;
+.mensaje-formulario {
+    display: block;
+    color: var(--acento-amarillo);
     font-weight: bold;
     text-align: center;
-    transition: 0.2s all ease;
-}
-
-.error-mensaje.visible {
-    display: block;
-    transition: 0.2s all ease;
-}
-
-.exito-mensaje {
-    display: none;
-    color: #2BFF00;
-    font-size: 1.5rem;
-    font-weight: bold;
-    text-align: center;
-    transition: 0.2s all ease;
-}
-
-.exito-mensaje.visible {
-    display: block;
-    transition: 0.2s all ease;
 }
 
 
 
-/* Estilos al footer */
-footer {
-    margin-top: 3%;
-    padding: 80px 0 25px;
-    background-color: var(--color-fondo-hero);
+/* Estilos a la pagina de servicios */
+.hero-servicios {
+    position: relative;
+    height: 80vh;
+    background-image: url(./img/imgFondo-hero-servicios.png);
+    background-position: center 70%;
+    background-size: cover;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    clip-path: polygon(50% 30%, 100% 13%, 100% 35%, 100% 70%, 100% 100%, 50% 100%, 0 100%, 0% 70%, 0% 35%, 0 13%);
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 0, 100% 35%, 100% 93%, 80% 96%, 50% 100%, 23% 96%, 0 93%, 0% 35%, 0 0);
 }
 
-footer h2 {
-    text-align: left;
+/* Capa por encima negra */
+.hero-servicios:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
 }
 
-footer a img {
-    width: 32px;
-    height: 32px;
-    filter: invert(100%);
-}
-
-footer ul {
-    list-style-type: none;
+.contenido-hero-servicios {
+    z-index: 10;
+    /* para que quede por encima de la capa negra*/
+    width: 70%;
+    margin: 0 auto;
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    text-align: center;
 }
 
-footer p {
+.contenido-servicios h1 {
+    font-size: var(--texto-h1);
+}
+
+.contenido-servicios h2 {
+    font-size: var(--texto-h2)
+}
+
+.contenido-servicios h3 {
+    font-size: var(--texto-h3);
+}
+
+.contenido-servicios h4 {
+    font-size: var(--texto-h4);
+}
+
+.contenido-servicios p {
     font-size: var(--texto-p);
 }
 
-footer a {
-    color: var(--acento-amarillo);
+/* Maquetación de las secciones de la pagina de los servicios */
+.secciones-servicios {
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 0;
+}
+
+.asesoria {
+    margin: 3% auto;
+    width: 90%;
+
+}
+
+.contenedor-titulo-servicios {
+    margin-bottom: 3%;
+    text-align: center;
+}
+
+.contenedor-titulo-servicios h3 {
+    text-align: center;
+}
+
+.contenedor-titulo-servicios p {
+    color: var(--color-texto-gris);
+    font-weight: bold;
+}
+
+.contenido-asesoria {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.contenido-asesoria h3 {
+    text-align: center;
+}
+
+.contenedor-incluido-asesoria {
+    margin-top: 2%;
+    padding-bottom: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 30px;
+}
+
+.incluido-asesoria {
+    background-color: var(--color-fondo-hero);
+    border-left: var(--acento-amarillo) 8px solid;
+    border-radius: 25px;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.incluido-asesoria h4 {
+    text-align: center;
+    margin: 5% 0;
+}
+
+.incluido-asesoria p {
+    color: var(--color-texto-gris);
+}
+
+.incluido-asesoria svg {
+    fill: var(--acento-amarillo);
+    display: flex;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+}
+
+.container-svg-asesoria {
+    display: flex;
+    justify-content: center;
+}
+
+/* Estilos a los Cursos */
+
+/* estilos a las pestañas de los cursos */
+
+/* estilos al contenedor de las pestañas */
+.pestañas-cursos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 2% 0 0;
+}
+
+/* estilos a cada una de las pestañas*/
+.pestaña-curso {
+    padding: 12px 28px;
+    background: transparent;
+    border: 2px solid var(--acento-amarillo);
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: var(--fuente-textos);
+    font-size: var(--texto-p);
+    transition: all 0.5s ease;
+}
+
+.pestaña-curso:hover {
+    background-color: var(--amarillo-transparente);
+    transform: rotate(-2deg) scale(1.05);
+}
+
+/* estilos a cada una de las pestañas cuando esten activas (es decir cuando el usuario seleccione una pestaña para mostrar el contenido del curso que quiera)*/
+.pestaña-curso.visible {
+    background: var(--acento-amarillo);
+    color: black;
+    font-weight: bold;
+}
+
+/* Estilos a los articulos de los cursos (el contenido de cada curso)*/
+
+.curso-perdidaGrasa,
+.curso-ganancia-de-masa-muscular,
+.curso-nutrición {
+    display: none;
+    /* se oculta ya que no queremos que se vea, solo cuado el usuario le de a la pestaña del curso que quiera ver */
+
 }
 
 
-/* Responsive Movil */
+.curso-perdidaGrasa.visible,
+.curso-ganancia-de-masa-muscular.visible,
+.curso-nutrición.visible {
+    display: block;
+    /* se ve cuando el js le ponga la clase .activo */
+}
 
-@media (max-width: 768px) {
-    
-    .titulos-secciones {
-        text-align: center !important;
+
+/* Estilos a los cursos */
+.curso-perdidaGrasa,
+.curso-ganancia-de-masa-muscular,
+.curso-nutrición {
+    display: none;
+    padding: 3% 0;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+/* Estilos a los h3 de los 3 cursos*/
+.curso-perdidaGrasa h3,
+.curso-ganancia-de-masa-muscular h3,
+.curso-nutrición h3 {
+    text-align: center;
+    font-size: var(--texto-h2);
+    margin-bottom: 2%;
+}
+
+/* Estilo a la sección de los servicios de los cursos */
+
+/* estilos a seccion de los cursos */
+
+.servicio.cursos {
+    background-color: var(--color-fondo-hero);
+    width: 100%;
+}
+
+.contenido-servicio-cursos {
+    padding-top: 2%;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* estilos al contendor en que estan dentro todos los modulos de cada curso */
+.modulos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 50px;
+}
+
+/* Estilo a cada modulo */
+.modulo {
+    background-color: var(--color-fondo-hero);
+    border: solid 2px var(--color-texto-gris);
+    border-radius: 25px;
+    padding: 20px 40px;
+}
+
+.modulo p {
+    color: var(--color-texto-gris);
+}
+
+.modulo-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.container-dossierCursos-pdf {
+    margin-top: 2%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    gap: 10px;
+}
+
+.container-dossierCursos-pdf button {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    background-color: var(--acento-amarillo);
+    padding: 10px 20px;
+    font-size: var(--texto-h3);
+    font-weight: bold;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.5s all ease;
+    color: black !important;
+}
+
+.container-dossierCursos-pdf button:hover {
+    transform: scale(1.1);
+}
+
+.container-dossierCursos-pdf a {
+    color: black !important;
+
+}
+
+/* ESTILOS PARA EL POPUP PARA DESCARGAR EL GLOSSIER*/
+
+/* ── POPUP DOSSIER ── */
+
+/* estilos al todo el popup*/
+.contenedor-dossier {
+    display: flex;
+
+    /* para ponerlo al centro de la pantlla */
+    align-items: center;
+    justify-content: center;
+
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    /* lo ponemos por encima de todo */
+    backdrop-filter: blur(5px);
+    /* fondo borroso */
+    display: none;
+}
+
+/* estilos al dosier cuando aparezca */
+.contenedor-dossier.abierto {
+    display: flex;
+}
+
+
+/* estilos a lo de dentro del popup */
+.popup-dossier {
+    background-color: var(--color-fondo-hero);
+    border-radius: 25px;
+    border: 2px solid gray;
+    display: inline-block;
+    padding: 15px 35px;
+}
+
+/* estilos al contenedor boton de cerrar el boton */
+.contenedor-btn-cerrarDossier {
+    text-align: right;
+}
+
+/* estilos al boton de cerrar el boton */
+.cerrar-popup {
+    color: var(--color-texto-gris);
+    background-color: transparent;
+    font-size: var(--texto-p);
+    font-weight: bold;
+    padding: 5px 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s all ease;
+}
+
+.cerrar-popup:hover {
+    color: var(--acento-amarillo);
+    transform: scale(1.05);
+}
+
+/* Estilos al h3 del popup */
+.popup-dossier h3 {
+    font-size: var(--texto-h3);
+}
+
+.popup-dossier p {
+    color: var(--color-texto-gris);
+    font-size: var(--texto-p);
+    margin-bottom: 5%;
+}
+
+/* Estilos al formulario del poup */
+.campo-popup {
+    margin-bottom: 2%;
+}
+
+.campo-popup input {
+    background-color: var(--color-principal);
+    border: 2px solid gray;
+    border-radius: 10px;
+    width: 100%;
+    padding: 17px;
+    color: var(--color-texto-gris);
+    font-family: var(--fuente-textos);
+    font-size: var(--texto-p);
+}
+
+/* Estilos para cuando se rellene los campos con las opciones que hayas puesto anteriormente (el autocompletado de cosas que ya has rellenado) */
+.campo-popup input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px var(--color-principal) inset !important;
+    -webkit-text-fill-color: var(--color-texto-gris) !important;
+}
+
+.campo-popup input::placeholder {
+    font-size: var(--texto-p);
+}
+
+/* Estilos al boton de enviar el formulario */
+.btn-enviar-dossier {
+    display: block;
+    background-color: var(--acento-amarillo);
+    margin: 7% auto 0;
+    padding: 10px 20px;
+    font-size: var(--texto-h3);
+    font-weight: bold;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: 1s all ease;
+    color: black;
+}
+
+.btn-enviar-dossier:hover {
+    box-shadow: var(--sombra-neon-amarilla);
+    border: none;
+    transform: scale(1.1) rotate(-1deg);
+    transition: 0.5s all ease;
+}
+
+
+/* Estilos a los mensajes al enviar el formulario del dossier */
+.popup-mensaje {
+    font-size: 0.72rem;
+    margin-top: 3%;
+    min-height: 20px;
+    text-align: center;
+}
+
+.popup-mensaje.exito {
+    color: var(--acento-amarillo);
+}
+
+.popup-mensaje.error {
+    color: #ff4d4d;
+}
+
+/* ANIMACIONES PARA MOVIL Y TABLET */
+
+@keyframes menuDesplegarse {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
     }
 
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+
+
+/* RESPONSIVE MÓVIL */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: var(--texto-h1-movil) !important;
+    }
+
+    h2 {
+        font-size: var(--texto-h2-movil) !important;
+    }
+
+    /* estilos al titulos de todas las secciones */
+    .titulos-secciones {
+        width: 95%;
+        margin: 0 auto;
+        text-align: center !important;
+    }
 
     /* Estilos al menu */
     .container-menu {
         width: 100%;
-        position: relative; /* para que al poner el menu-paginas, tome como referencia a su contenedor padre que es este*/
-
-    }
-    .svg-menu-hamburguesa  {
-        fill: white; /* color del svg */
-        display: block;
-        width: 100px;
-        height: 100px;
+        position: relative;
     }
 
-    /* estilos al logo de cerrar el menu */
-
-    .svg-menu-hamburguesa-cerrar {
-        display: none;
-    }
-
-    /* Estilos a lo de dentro del menu */
-    .menu {
-        display: flex;
-        flex-direction: row-reverse;
-        justify-content: space-between;
-    }
-
+    /* Ocultamos el menu de la version escritorio */
     .menu-paginas {
         display: none;
         opacity: 0;
     }
 
-    /* estilos del menu-paginas-abierto declarado en js */
+    .logo {
+        width: auto;
+        max-width: 100px;
+    }
+
+    /* Ponemos visible el menu que quiero mostrar en el movil */
     .menu-paginas-abierto {
         display: block;
         opacity: 1;
-        position: absolute; /* sirve para que se despliegue flotando con su referencia del container-menu*/
+        position: absolute;
+        /* lo ponemos en absoluto respecto al padre que esta en posicion relativa */
+        top: 100px;
+        right: 0;
+        z-index: 100;
+        animation: menuDesplegarse 0.5s ease forwards;
+    }
 
-        /* su posición: arriba del todo y pegado a la derecha*/
-        top: 100px; 
-        right: 5%;
-        z-index: 10000;
+
+
+    .svg-menu-hamburguesa,
+    .svg-menu-hamburguesa-cerrar.hamburguesaCerrar-visible {
+        fill: white;
+        display: block;
+        width: 60px;
+        height: 60px;
+    }
+
+    .svg-menu-hamburguesa.hamburguesa-no-visible {
+        display: none;
+    }
+
+    .svg-menu-hamburguesa-cerrar {
+        display: none;
+
+    }
+
+
+
+    .menu {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
     }
 
     .menu-paginas-abierto ul {
@@ -1445,17 +1973,17 @@ footer a {
     }
 
     .menu-paginas-abierto ul li {
+        border: none;
         text-align: right;
         width: 100%;
-        border: 0;
-        background-color: 0;
+        background-color: transparent;
     }
 
-    
+    /* Estilos al hero */
     .hero {
         height: auto;
         grid-template-columns: 1fr;
-        grid-template-rows: 1fr 0.9fr;
+        grid-template-rows: 1fr 0.5fr;
     }
 
     .hero h1 {
@@ -1464,15 +1992,16 @@ footer a {
 
     .hero img {
         margin: 0 auto;
-        width: 100%;
+        display: flex;
+        justify-content: center;
+        width: 90%;
         height: 60%;
     }
 
     .hero img:hover {
-        transform: scale(1.05); /* hacemos que crezca */
+        transform: scale(1);
     }
 
-    /* estilos al boton del hero */
     .container-btn-hero {
         margin: 10% auto;
         transition: 0.5s all linear;
@@ -1490,31 +2019,33 @@ footer a {
         border-radius: 20px;
         padding: 15px 25px;
         color: black;
-        font-family: var(--fuente-textos);
         font-weight: bold;
         font-size: var(--texto-p);
         margin-top: 50px;
     }
 
     /* Estilos de scroll a la section 1*/
-    .container-titulo-section1.oculto {
-        transform: translateY(-30px);
-    }
-    
-    
-    .t-1.oculto, .t-3.oculto, .curso-1.oculto, .curso-3.oculto {
+    .t-1.oculto,
+    .t-3.oculto,
+    .curso-1.oculto,
+    .curso-3.oculto {
         transform: translateX(-150px);
     }
 
-    .t-1.visible, .t-3.visible, .curso-1.visible, .curso-3.visible {
+    .t-1.visible,
+    .t-3.visible,
+    .curso-1.visible,
+    .curso-3.visible {
         transform: translateX(0);
     }
 
-    .t-2.oculto, .curso-2.oculto {
+    .t-2.oculto,
+    .curso-2.oculto {
         transform: translateX(150px);
     }
 
-    .t-2.visible, .curso-2.visible {
+    .t-2.visible,
+    .curso-2.visible {
         transform: translateX(0);
     }
 
@@ -1526,63 +2057,16 @@ footer a {
         width: 100%;
     }
 
-    .section5 {
-        height: auto;
-    }
-
     /* Estilos a todos los Parrafos introductorios de cada seccion  */
     .parrafos-introductorios {
         text-align: center;
     }
 
-    /* Estilos a la seccion "MI experiencia"*/
-    .section4 {
-        height: auto;
-    }
-
-    .contenido-index {
-    overflow-x: clip;
-    }
-
-    .container-experiencia {
-    height: auto;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 50px;
-    width: 90%;
-    }
-
-    .section1, .section2, .section4 {
-    overflow-x: hidden; /* para que si sobre sale algo la pantalla del movil no permita desplazarse a la derecha */
-    }    
-
-    /* Estilos a los planes */
-
-    .section5 {
-        text-align: center;
-    }
-
-    .planes {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        width: 85%;
-        margin: 5% auto;
-    }
-    
-    .plan-2 {
-        transform: scale(1);
-    }
-
-    /* estilos a la seccion 3*/
-
+    /* Estilos a la seccion 2 */
     .tarjetas-servicios {
         margin-top: 5%;
         grid-template-columns: 1fr;
-    }
-
-    .servicio-tarjeta img {
-        height: auto;
-        width: auto;
+        width: 100%;
     }
 
     .servicio-asesorias {
@@ -1598,6 +2082,14 @@ footer a {
         border-radius: 20px;
     }
 
+    .img-div1 img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        object-position: center 28%;
+        border-radius: 25px;
+    }
+
     .servicio-tarjeta-texto {
         text-align: center;
         width: 90%;
@@ -1605,6 +2097,7 @@ footer a {
 
     .servicio-tarjeta-texto h3 {
         text-align: center;
+        font-size: var(--texto-h3);
     }
 
     .servicio-tarjeta-texto hr {
@@ -1616,10 +2109,78 @@ footer a {
         margin-bottom: 10%;
     }
 
-    /* Estilos a la seccion de preguntas frecuentes */
+    .info-cuso p {
+        font-size: var(--texto-pequeno);
+    }
 
-    .preguntas {
+    /* Estilos al carrusel */
+    .carrusel {
         width: 100%;
+    }
+
+    .img-cambiosFisicos {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid var(--acento-amarillo);
+        border-radius: 20px;
+        background-color: var(--color-fondo-hero);
+        min-width: 100%;
+    }
+
+    .img-cambiosFisicos img {
+        background-color: var(--acento-amarillo);
+        border-radius: 10px;
+        width: 95%;
+        object-fit: cover;
+    }
+
+    /* Estilos a la seccion "MI experiencia"*/
+    .section4 {
+        height: auto;
+    }
+
+    .contenido-index {
+        overflow-x: clip;
+    }
+
+    .container-experiencia {
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 50px;
+        width: 90%;
+    }
+
+    .section1,
+    .section2,
+    .section4 {
+        overflow-x: hidden;
+    }
+
+    /* Estilos a los planes */
+    .section5 {
+        margin: 0 auto;
+        text-align: center;
+        height: auto;
+    }
+
+    .planes {
+        grid-template-columns: 1fr;
+        justify-content: center;
+        gap: 20px;
+        width: 85%;
+        margin: 5% auto;
+    }
+
+    .plan-2 {
+        transform: scale(1);
+    }
+
+    /* Estilos a la seccion de preguntas frecuentes */
+    .preguntas {
+        width: 85%;
         margin: 5% 0;
     }
 
@@ -1637,18 +2198,24 @@ footer a {
     }
 
     /* Responsive del Formulario */
-    .intro-formulario h1 {
+    .hero-formulario h1 {
         font-size: var(--texto-h1-movil);
     }
 
-    .intro-formulario h2 {
+    .hero-formulario h2 {
         font-size: var(--texto-h2-movil);
+    }
+
+    #miFormulario {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
     }
 
     .contenido-formulario {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 30px;
     }
 
     .img-formulario img {
@@ -1657,12 +2224,335 @@ footer a {
     }
 
     .container-formulario {
-        padding: 30px 15px; 
+        padding: 30px 15px;
         width: 100%;
     }
 
     .btn-formulario button {
-        font-size: 1.2rem;
+        margin-top: 5%;
+        font-size: 1.05rem;
+    }
+
+    /* Estilos a la página de Servicios */
+
+    .contenido-servicios {
+        width: 100%;
+    }
+
+    .hero-servicios {
+        height: 80vh;
+        padding: auto;
+    }
+
+    .contenedor-incluido-asesoria {
+        overflow-x: hidden;
+        margin: 0 auto;
+        width: 100% !important;
+        grid-template-columns: 1fr;
+    }
+
+    .contenido-asesoria {
+        width: 100%;
+    }
+
+    .contenido-asesoria h3 {
+        margin: 5% 0 3% 0;
+        /* margen arriba y abajo */
+    }
+
+    .secciones-servicios {
+        display: block;
+        width: 100%;
+    }
+
+    .modulos {
+        grid-template-columns: 1fr;
+        margin: 0 auto;
+        width: 90%;
+    }
+
+
+    .contenedor-titulo-servicios {
+        width: 95%;
+        margin: 2% auto;
+    }
+
+    /* estilos a las 3 pestañas para cambiar entre los distisntos cursos */
+    .pestañas-cursos {
+        width: 95%;
+        flex-direction: column;
+        margin: 5% auto 3% auto;
+    }
+
+    .contenido-curso h3 {
+        font-size: var(--texto-h3-movil);
+    }
+
+    /* Estilos a las paginas LEGALES */
+    .contenido-legal {
+        width: 90%;
+    }
+
+    /* Estilos responsives al footer */
+    footer p {
+        text-align: center;
+        margin-top: 15%;
+    }
+
+    footer ul {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* RESPONSIVE TABLET */
+
+@media (min-width: 768px) and (max-width: 1280px) {
+
+    /* Estilos generales */
+    h1 {
+        font-size: var(--texto-h1-tablet);
+    }
+
+    p,
+    li,
+    a {
+        font-size: var(--texto-p-tablet);
+    }
+
+    h2 {
+        font-size: var(--texto-h2-tablet);
+    }
+
+    h3 {
+        font-size: var(--texto-h3-tablet);
+    }
+
+    .container-titulos-sections {
+        width: 100%;
+        justify-content: center;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .container-titulos-sections p {
+        width: 95%;
+        justify-content: center;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    /* Estilos al menu */
+    .svg-menu-hamburguesa {
+        fill: white;
+        display: block;
+        width: 60px;
+        height: 70px;
+    }
+
+    .logo {
+        width: auto;
+    }
+
+    .svg-menu-hamburguesa-cerrar {
+        display: none;
+    }
+
+    .menu-paginas {
+        display: none;
+        opacity: 0;
+    }
+
+
+    .menu {
+        padding-left: 5%;
+        padding-right: 5%;
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+    }
+
+    .menu-paginas-abierto {
+        display: block;
+        opacity: 1;
+        position: absolute;
+        top: 100px;
+        right: 5%;
+        z-index: 10;
+    }
+
+    .menu-paginas-abierto ul {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--color-fondo-hero);
+        padding: 18px 15px;
+        border: var(--acento-amarillo) solid 1px;
+        border-radius: 10px;
+        right: 0;
+        width: 100%;
+        z-index: 1000;
+        animation: menuDesplegarse 0.5s ease forwards;
+        /* animación definida en la versión movil*/
+
+    }
+
+    .menu-paginas-abierto ul li {
+        font-size: var(--texto-p-movil);
+        text-align: right;
+        width: 100%;
+        border: 0;
+        background-color: transparent;
+    }
+
+    /* Estilos al hero */
+    .hero {
+        height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: var(--texto-h1-tablet);
+    }
+
+    .hero img {
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        width: 70%;
+        height: 100%;
+    }
+
+    .container-btn-hero {
+        margin: 3% auto 5%;
+        transition: 0.5s all linear;
+        display: block;
+    }
+
+    .btn-hero {
+        box-shadow: var(--sombra-neon-amarilla);
+        background-color: var(--acento-amarillo);
+        border-radius: 20px;
+        padding: 15px 25px;
+        color: black;
+        font-weight: bold;
+        margin-top: 50px;
+    }
+
+    /* Estilos a las tarjetas de la seccion 1*/
+    .tarjetas {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        height: auto;
+        max-width: 90%;
+    }
+
+    /* Estilos a los servicios */
+    .tarjetas-servicios img,
+    .servicio-asesorias img {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+    }
+
+    .tarjeta-curso {
+        height: auto;
+        align-self: start;
+    }
+
+    .servicio-tarjeta {
+        align-self: flex-start;
+        width: 85%;
+        margin: 0 auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .tarjetas-servicios {
+        margin-top: 5%;
+        grid-template-columns: 1fr;
+    }
+
+    .servicio-asesorias {
+        width: 80%;
+        display: flex;
+        flex-direction: column;
+        align-content: center;
+        justify-content: space-around;
+        flex-basis: 40%;
+        align-items: center;
+        border: solid 1px var(--acento-amarillo);
+        padding: 15px 20px;
+        border-radius: 20px;
+    }
+
+    .servicio-tarjeta-texto {
+        margin: 0 auto;
+        text-align: center !important;
+        width: 90%;
+    }
+
+    .servicio-tarjeta-texto h3 {
+        text-align: center !important;
+    }
+
+    .servicio-tarjeta-texto hr {
+        margin: 0 auto 2%;
+    }
+
+    /* Estilos a la seccion "MI experiencia"*/
+    .container-experiencia {
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 50px;
+        width: 80%;
+    }
+
+    .section2,
+    .section4,
+    .section6 {
+        padding-top: 5%;
+    }
+
+    /* Estilos a los planes */
+    .planes {
+        grid-template-columns: 1fr;
+        justify-content: center;
+        width: 60%;
+        margin: 5% auto;
+    }
+
+    /* Estilos a la seccion de preguntas frecuentes */
+    .preguntas {
+        width: 85%;
+        margin: 5% 0 0;
+    }
+
+    /* Estilos al CTA */
+    .cta {
+        width: 100%;
+    }
+
+    /* Responsive del Formulario */
+    .contenido-formulario {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .btn-formulario button {
+        font-size: 1.05rem;
+    }
+
+    .contenedor-incluido-asesoria {
+        overflow-x: hidden;
+        margin: 0 auto;
+        width: 100% !important;
+        grid-template-columns: 2fr;
+        grid-template-rows: auto;
     }
 
     /* Estilos respondives al footer */
@@ -1677,3 +2567,84 @@ footer a {
         text-align: center;
     }
 }
+
+
+
+
+
+/* ============================================
+   CORRECCIONES A APLICAR EN EL CSS
+   ============================================ */
+
+
+/* 1. QUITAR este bloque entero porque el display:flex no sirve de nada
+   ya que el display:none de abajo lo machaca */
+
+/* 
+.curso-perdidaGrasa,
+.curso-ganancia-de-masa-muscular,
+.curso-nutrición {
+    display: flex;   <-- QUITAR ESTE BLOQUE ENTERO
+    display: none;
+}
+*/
+
+
+/* 2. EN :root CORREGIR ESTO: */
+
+/* 
+--color-menu: rgb(18, 18, 18, 0.5);   <-- MAL, rgb no acepta opacidad
+--color-menu: rgba(18, 18, 18, 0.5);  <-- BIEN
+*/
+
+
+/* 3. EN EL RESPONSIVE, CAMBIAR background-color: 0 POR transparent EN ESTOS DOS SITIOS: */
+
+/*
+.menu-paginas-abierto ul li {
+    background-color: 0;          <-- MAL
+    background-color: transparent; <-- BIEN
+}
+*/
+
+
+/* 4. SACAR ESTO FUERA DE LOS @MEDIA (ponerlo en el CSS general antes del @media móvil)
+   porque es igual en móvil y tablet: */
+
+/*
+footer p {
+    text-align: center;
+    margin-top: 15%;
+}
+
+footer ul {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+*/
+
+
+/* 5. CAMBIAR TODOS LOS SELECTORES LARGOS DEL FORMULARIO POR LA CLASE .input-campos */
+
+/*
+EN VEZ DE:
+.container-formulario input, .container-formulario select, .container-formulario textarea ...
+
+PONER:
+.input-campos {
+    background-color: black;
+    width: 100%;
+    ...
+}
+*/
+
+
+/* 6. QUITAR LOS !important DE: */
+
+/*
+h1 { font-size: var(--texto-h1-movil) !important; }   <-- quitar !important
+h2 { font-size: var(--texto-h2-movil) !important; }   <-- quitar !important
+.contenedor-incluido-asesoria { width: 100% !important; } <-- quitar !important
+   y subir la especificidad del selector si hace falta
+*/

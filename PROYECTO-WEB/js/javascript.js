@@ -64,20 +64,6 @@ window.addEventListener('scroll', () => {
     })
 
 
-// Menú hamburgues para la versión móvil
-
-// Definimos una constante que será el menu hamburguesa y otra que sera el menu que se despliega con las paginas por las que se puede navegar
-const logoHamburguesa = document.querySelector('.svg-menu-hamburguesa')
-const menuDesplegado = document.querySelector('.menu-paginas')
-const logoHamburguesaCerrado = document.querySelector('.svg-menu-hamburguesa-cerrar')
-
-// aqui definimos que cuando se haga clicl pase lo que esta dentro
-logoHamburguesa.addEventListener('click', () => {
-    menuDesplegado.classList.toggle('menu-paginas-abierto') // le cambie la clase a "menu-paginas-abierto" y se pondra con los estilos dados en css
-    logoHamburguesaCerrado.classList.add('menu-hamburguesa-cerrado-aparecer')
-})
-
-
 // CARRUSEL DE LOS TESTIMONIOS 
 
 // primero creamos las variables a usar
@@ -119,15 +105,14 @@ const observer = new IntersectionObserver(function (elementosDetectados) {
     })
 })
 
-// hacemos que vigile los elementos de la lista definida aqui => let elemetosOcultos = document.querySelectorAll('.oculto')
+// hacemos que vigile lo    s elementos de la lista definida aqui => let elemetosOcultos = document.querySelectorAll('.oculto')
 elemetosOcultos.forEach(elementoOculto => { // por cada elemento de esta lista
     observer.observe(elementoOculto) // le decimos al observer que vigile a cada elemento oculto par que se active luego el bloque anterior 
 })
 
 
-// MENSAJES FORMULARIOS
-/*
-let mensajeErrorFormulario = document.querySelector('error-mensaje')
-let mensajeExitoFormulario = document.querySelector('exito-mensaje')
-*/
+
+
+
+
 
