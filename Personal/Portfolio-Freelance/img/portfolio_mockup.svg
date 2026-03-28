@@ -1,0 +1,445 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="shineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0"/>
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0.35"/>
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6366F1"/>
+      <stop offset="100%" style="stop-color:#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0D0D1A"/>
+      <stop offset="100%" style="stop-color:#111827"/>
+    </linearGradient>
+    <linearGradient id="card1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366F1;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#06B6D4;stop-opacity:0.05"/>
+    </linearGradient>
+    <linearGradient id="card2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#EF4444;stop-opacity:0.05"/>
+    </linearGradient>
+    <radialGradient id="glowAccent" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#6366F1;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#6366F1;stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:0.35"/>
+      <stop offset="100%" style="stop-color:#06B6D4;stop-opacity:0"/>
+    </radialGradient>
+    <linearGradient id="phoneHeroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0D0D1A"/>
+      <stop offset="100%" style="stop-color:#131320"/>
+    </linearGradient>
+    <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366F1"/>
+      <stop offset="100%" style="stop-color:#06B6D4"/>
+    </linearGradient>
+    <filter id="deviceShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="glowFx">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="laptopScreenClip">
+      <rect x="135" y="95" width="330" height="210" rx="3"/>
+    </clipPath>
+    <clipPath id="phoneScreenClip">
+      <rect x="595" y="135" width="100" height="200" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <!-- Floating particles -->
+  <g filter="url(#glowFx)">
+    <circle cx="50" cy="80" r="5" fill="#6366F1" opacity="0.5">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 18,-28; 0,0" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.9;0.5" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="750" cy="120" r="4" fill="#06B6D4" opacity="0.45">
+      <animateTransform attributeName="transform" type="translate" values="0,0; -14,22; 0,0" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="200" cy="50" r="3" fill="#818CF8" opacity="0.4">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 28,18; 0,0" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="600" cy="450" r="5" fill="#6366F1" opacity="0.3">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 12,-22; 0,0" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="550" cy="60" r="4" fill="#06B6D4" opacity="0.3">
+      <animateTransform attributeName="transform" type="translate" values="0,0; -22,14; 0,0" dur="11s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="680" y="400" width="7" height="7" fill="#6366F1" opacity="0.35" rx="1">
+      <animateTransform attributeName="transform" type="rotate" values="0 683.5 403.5; 360 683.5 403.5" dur="12s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0,0; -18,-12; 0,0" dur="12s" repeatCount="indefinite" additive="sum"/>
+    </rect>
+    <rect x="100" y="420" width="6" height="6" fill="#06B6D4" opacity="0.45" rx="1">
+      <animateTransform attributeName="transform" type="rotate" values="45 103 423; 405 103 423" dur="10s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="70" y="350" width="5" height="5" fill="#818CF8" opacity="0.4" rx="1">
+      <animateTransform attributeName="transform" type="rotate" values="0 72.5 352.5; 360 72.5 352.5" dur="15s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 10,-18; 0,0" dur="15s" repeatCount="indefinite" additive="sum"/>
+    </rect>
+  </g>
+
+  <g opacity="0.06">
+    <line x1="0" y1="100" x2="800" y2="100" stroke="#6366F1" stroke-width="1"/>
+    <line x1="0" y1="400" x2="800" y2="400" stroke="#6366F1" stroke-width="1"/>
+  </g>
+
+  <!-- =================== LAPTOP =================== -->
+  <g filter="url(#deviceShadow)">
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,0" dur="6s" repeatCount="indefinite"/>
+
+    <!-- Laptop base -->
+    <path d="M100 320 L118 310 L482 310 L500 320 L500 342 L100 342 Z" fill="#2D3748"/>
+    <rect x="100" y="320" width="400" height="22" fill="#1A202C" rx="2"/>
+    <rect x="258" y="323" width="84" height="14" fill="#2D3748" rx="3"/>
+    <rect x="260" y="325" width="80" height="10" fill="#374151" rx="2"/>
+
+    <!-- Lid -->
+    <rect x="128" y="88" width="344" height="224" fill="#1A202C" rx="10"/>
+    <rect x="135" y="95" width="330" height="210" fill="#0D0D1A" rx="4"/>
+    <circle cx="300" cy="93" r="2.5" fill="#374151"/>
+    <circle cx="300" cy="93" r="1" fill="#1F2937"/>
+
+    <!-- LAPTOP SCREEN CONTENT -->
+    <g clip-path="url(#laptopScreenClip)">
+
+      <!-- Dark BG -->
+      <rect x="135" y="95" width="330" height="210" fill="url(#heroGrad)"/>
+
+      <!-- Grid -->
+      <g opacity="0.04" stroke="#818CF8" stroke-width="0.5">
+        <line x1="135" y1="115" x2="465" y2="115"/><line x1="135" y1="135" x2="465" y2="135"/>
+        <line x1="135" y1="155" x2="465" y2="155"/><line x1="135" y1="175" x2="465" y2="175"/>
+        <line x1="135" y1="195" x2="465" y2="195"/><line x1="135" y1="215" x2="465" y2="215"/>
+        <line x1="135" y1="235" x2="465" y2="235"/><line x1="135" y1="255" x2="465" y2="255"/>
+        <line x1="135" y1="275" x2="465" y2="275"/>
+        <line x1="165" y1="95" x2="165" y2="305"/><line x1="205" y1="95" x2="205" y2="305"/>
+        <line x1="245" y1="95" x2="245" y2="305"/><line x1="285" y1="95" x2="285" y2="305"/>
+        <line x1="325" y1="95" x2="325" y2="305"/><line x1="365" y1="95" x2="365" y2="305"/>
+        <line x1="405" y1="95" x2="405" y2="305"/><line x1="445" y1="95" x2="445" y2="305"/>
+      </g>
+
+      <!-- Glow blobs -->
+      <ellipse cx="250" cy="180" rx="80" ry="60" fill="url(#glowAccent)" opacity="0.5">
+        <animate attributeName="rx" values="80;90;80" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.7;0.5" dur="6s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="410" cy="200" rx="60" ry="50" fill="url(#glowCyan)" opacity="0.4">
+        <animate attributeName="rx" values="60;70;60" dur="8s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- NAVBAR -->
+      <rect x="135" y="95" width="330" height="24" fill="#0A0A14" opacity="0.95"/>
+      <rect x="145" y="101" width="20" height="12" fill="url(#btnGrad)" rx="3"/>
+      <text x="149" y="111" font-family="Georgia, serif" font-size="9" font-weight="bold" fill="#FFFFFF">R.</text>
+      <text x="200" y="111" font-family="Arial, sans-serif" font-size="7" fill="#94A3B8">Inicio</text>
+      <text x="228" y="111" font-family="Arial, sans-serif" font-size="7" fill="#94A3B8">Proyectos</text>
+      <text x="264" y="111" font-family="Arial, sans-serif" font-size="7" fill="#94A3B8">Skills</text>
+      <text x="292" y="111" font-family="Arial, sans-serif" font-size="7" fill="#94A3B8">Contacto</text>
+      <rect x="380" y="101" width="72" height="13" fill="url(#btnGrad)" rx="6">
+        <animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite"/>
+      </rect>
+      <text x="394" y="111" font-family="Arial, sans-serif" font-size="6.5" font-weight="bold" fill="#FFFFFF">Hire me &#x2736;</text>
+
+      <!-- HERO LEFT -->
+      <!-- Available badge -->
+      <rect x="148" y="130" width="62" height="10" fill="#6366F1" rx="5" opacity="0.2"/>
+      <rect x="148" y="130" width="62" height="10" fill="none" stroke="#6366F1" stroke-width="0.5" rx="5" opacity="0.6"/>
+      <circle cx="155" cy="135" r="2" fill="#34D399">
+        <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="159" y="139" font-family="Arial, sans-serif" font-size="6" fill="#818CF8">Disponible &#x2713;</text>
+
+      <!-- Name -->
+      <text x="148" y="158" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#F1F5F9">Ruben</text>
+      <text x="148" y="173" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#6366F1">Front-end Dev.</text>
+
+      <!-- Description lines -->
+      <rect x="148" y="180" width="145" height="3.5" fill="#475569" rx="2"/>
+      <rect x="148" y="187" width="125" height="3.5" fill="#475569" rx="2"/>
+      <rect x="148" y="194" width="105" height="3.5" fill="#334155" rx="2"/>
+
+      <!-- CTA Buttons -->
+      <rect x="148" y="205" width="70" height="16" fill="url(#btnGrad)" rx="8">
+        <animate attributeName="opacity" values="1;0.85;1" dur="3s" repeatCount="indefinite"/>
+      </rect>
+      <text x="160" y="216" font-family="Arial, sans-serif" font-size="6.5" font-weight="bold" fill="#FFFFFF">Ver trabajo &#x2192;</text>
+      <rect x="224" y="205" width="60" height="16" fill="none" stroke="#6366F1" stroke-width="0.8" rx="8"/>
+      <text x="236" y="216" font-family="Arial, sans-serif" font-size="6.5" fill="#818CF8">Contactar</text>
+
+      <!-- Tech badges -->
+      <rect x="148" y="228" width="28" height="9" fill="#1E293B" rx="4"/>
+      <text x="153" y="235" font-family="Arial, sans-serif" font-size="5.5" fill="#06B6D4">React</text>
+      <rect x="180" y="228" width="30" height="9" fill="#1E293B" rx="4"/>
+      <text x="185" y="235" font-family="Arial, sans-serif" font-size="5.5" fill="#F59E0B">Next.js</text>
+      <rect x="214" y="228" width="26" height="9" fill="#1E293B" rx="4"/>
+      <text x="219" y="235" font-family="Arial, sans-serif" font-size="5.5" fill="#A78BFA">Figma</text>
+      <rect x="244" y="228" width="22" height="9" fill="#1E293B" rx="4"/>
+      <text x="249" y="235" font-family="Arial, sans-serif" font-size="5.5" fill="#34D399">TS</text>
+
+      <!-- AVATAR / PROFILE CARD -->
+      <circle cx="390" cy="175" r="34" fill="url(#glowAccent)" opacity="0.45">
+        <animate attributeName="r" values="34;38;34" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="390" cy="175" r="30" fill="none" stroke="url(#btnGrad)" stroke-width="1.5" opacity="0.9"/>
+      <circle cx="390" cy="175" r="28" fill="#1E293B"/>
+      <circle cx="390" cy="167" r="10" fill="url(#avatarGrad)" opacity="0.9"/>
+      <ellipse cx="390" cy="190" rx="15" ry="8" fill="url(#avatarGrad)" opacity="0.7"/>
+      <circle cx="412" cy="154" r="5" fill="#0A0A14"/>
+      <circle cx="412" cy="154" r="3.5" fill="#34D399">
+        <animate attributeName="r" values="3.5;4.5;3.5" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.6;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Stats pill -->
+      <rect x="345" y="213" width="92" height="22" fill="#111827" rx="6" opacity="0.9"/>
+      <text x="354" y="222" font-family="Georgia, serif" font-size="8" font-weight="bold" fill="#6366F1">28</text>
+      <text x="353" y="230" font-family="Arial, sans-serif" font-size="4.5" fill="#64748B">proyectos</text>
+      <line x1="373" y1="215" x2="373" y2="233" stroke="#1E293B" stroke-width="0.8"/>
+      <text x="378" y="222" font-family="Georgia, serif" font-size="8" font-weight="bold" fill="#06B6D4">5+</text>
+      <text x="376" y="230" font-family="Arial, sans-serif" font-size="4.5" fill="#64748B">anos exp.</text>
+      <line x1="399" y1="215" x2="399" y2="233" stroke="#1E293B" stroke-width="0.8"/>
+      <text x="404" y="222" font-family="Georgia, serif" font-size="7.5" font-weight="bold" fill="#F59E0B">4.9</text>
+      <text x="404" y="230" font-family="Arial, sans-serif" font-size="4.5" fill="#64748B">rating</text>
+
+      <!-- PROJECTS SECTION -->
+      <text x="148" y="253" font-family="Arial, sans-serif" font-size="7" font-weight="bold" fill="#94A3B8">PROYECTOS RECIENTES</text>
+      <line x1="240" y1="251" x2="455" y2="251" stroke="#1E293B" stroke-width="0.8"/>
+
+      <!-- Card 1 - Workout -->
+      <rect x="148" y="259" width="143" height="40" fill="#111827" rx="6"/>
+      <rect x="148" y="259" width="143" height="40" fill="url(#card1Grad)" rx="6"/>
+      <rect x="148" y="259" width="4" height="40" fill="url(#btnGrad)" rx="2"/>
+      <rect x="158" y="265" width="20" height="20" fill="#1E293B" rx="4"/>
+      <rect x="161" y="272" width="13" height="3" fill="#6366F1" rx="1.5"/>
+      <rect x="160.5" y="270.5" width="2.5" height="6" fill="#818CF8" rx="0.8"/>
+      <rect x="171.5" y="270.5" width="2.5" height="6" fill="#818CF8" rx="0.8"/>
+      <text x="184" y="272" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#F1F5F9">Workout App</text>
+      <rect x="184" y="275" width="58" height="2.5" fill="#475569" rx="1"/>
+      <rect x="184" y="280" width="42" height="2.5" fill="#334155" rx="1"/>
+      <rect x="184" y="285" width="28" height="8" fill="#6366F1" rx="4" opacity="0.2"/>
+      <text x="189" y="291" font-family="Arial, sans-serif" font-size="5" fill="#818CF8">Fitness</text>
+      <rect x="215" y="285" width="26" height="8" fill="#06B6D4" rx="4" opacity="0.15"/>
+      <text x="220" y="291" font-family="Arial, sans-serif" font-size="5" fill="#67E8F9">React</text>
+      <text x="274" y="282" font-family="Arial, sans-serif" font-size="11" fill="#6366F1" opacity="0.5">&#x2192;</text>
+
+      <!-- Card 2 - Trainer Pro -->
+      <rect x="300" y="259" width="155" height="40" fill="#111827" rx="6"/>
+      <rect x="300" y="259" width="155" height="40" fill="url(#card2Grad)" rx="6"/>
+      <rect x="300" y="259" width="4" height="40" fill="#F59E0B" rx="2"/>
+      <rect x="310" y="265" width="20" height="20" fill="#1E293B" rx="4"/>
+      <rect x="313" y="278" width="3.5" height="5" fill="#F59E0B" rx="0.8"/>
+      <rect x="318" y="274" width="3.5" height="9" fill="#FCD34D" rx="0.8"/>
+      <rect x="323" y="271" width="3.5" height="12" fill="#F59E0B" rx="0.8"/>
+      <text x="337" y="272" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#F1F5F9">Trainer Pro</text>
+      <rect x="337" y="275" width="65" height="2.5" fill="#475569" rx="1"/>
+      <rect x="337" y="280" width="50" height="2.5" fill="#334155" rx="1"/>
+      <rect x="337" y="285" width="38" height="8" fill="#F59E0B" rx="4" opacity="0.15"/>
+      <text x="342" y="291" font-family="Arial, sans-serif" font-size="5" fill="#FCD34D">Dashboard</text>
+      <rect x="379" y="285" width="30" height="8" fill="#EF4444" rx="4" opacity="0.15"/>
+      <text x="384" y="291" font-family="Arial, sans-serif" font-size="5" fill="#FCA5A5">Next.js</text>
+      <text x="438" y="282" font-family="Arial, sans-serif" font-size="11" fill="#F59E0B" opacity="0.5">&#x2192;</text>
+    </g>
+
+    <!-- Screen shine -->
+    <g clip-path="url(#laptopScreenClip)">
+      <rect x="135" y="95" width="55" height="260" fill="url(#shineGradient)" opacity="0">
+        <animate attributeName="x" values="135;465;135" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.5;0;0;0" dur="5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+
+  <!-- =================== SMARTPHONE =================== -->
+  <g filter="url(#deviceShadow)">
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-10; 0,0" dur="5s" repeatCount="indefinite" begin="1s"/>
+
+    <!-- Phone body -->
+    <rect x="588" y="118" width="114" height="229" fill="#0F172A" rx="18"/>
+    <!-- Buttons -->
+    <rect x="586" y="155" width="3" height="18" fill="#1E293B" rx="1.5"/>
+    <rect x="586" y="178" width="3" height="28" fill="#1E293B" rx="1.5"/>
+    <rect x="703" y="162" width="3" height="22" fill="#1E293B" rx="1.5"/>
+
+    <!-- Screen -->
+    <rect x="595" y="135" width="100" height="200" fill="#0D0D1A" rx="8"/>
+
+    <!-- Dynamic island -->
+    <rect x="624" y="124" width="42" height="11" fill="#0F172A" rx="5.5"/>
+    <circle cx="636" cy="129" r="2" fill="#1E293B"/>
+    <circle cx="656" cy="129" r="3.5" fill="#1E293B"/>
+    <circle cx="656" cy="129" r="2" fill="#0F172A"/>
+
+    <!-- PHONE SCREEN CONTENT -->
+    <g clip-path="url(#phoneScreenClip)">
+
+      <rect x="595" y="135" width="100" height="200" fill="url(#phoneHeroGrad)"/>
+
+      <!-- Grid phone -->
+      <g opacity="0.03" stroke="#818CF8" stroke-width="0.5">
+        <line x1="595" y1="155" x2="695" y2="155"/><line x1="595" y1="175" x2="695" y2="175"/>
+        <line x1="595" y1="195" x2="695" y2="195"/><line x1="595" y1="215" x2="695" y2="215"/>
+        <line x1="595" y1="235" x2="695" y2="235"/><line x1="595" y1="255" x2="695" y2="255"/>
+        <line x1="595" y1="275" x2="695" y2="275"/>
+        <line x1="615" y1="135" x2="615" y2="335"/><line x1="635" y1="135" x2="635" y2="335"/>
+        <line x1="655" y1="135" x2="655" y2="335"/><line x1="675" y1="135" x2="675" y2="335"/>
+      </g>
+
+      <!-- Glow -->
+      <ellipse cx="635" cy="210" rx="50" ry="40" fill="url(#glowAccent)" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.6;0.4" dur="5s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- PHONE NAVBAR -->
+      <rect x="595" y="135" width="100" height="20" fill="#0A0A14" opacity="0.95"/>
+      <rect x="601" y="139" width="14" height="10" fill="url(#btnGrad)" rx="2"/>
+      <text x="604" y="147" font-family="Georgia, serif" font-size="7" font-weight="bold" fill="#FFFFFF">R.</text>
+      <rect x="672" y="141" width="16" height="1.8" fill="#94A3B8" rx="1"/>
+      <rect x="672" y="145" width="12" height="1.8" fill="#94A3B8" rx="1"/>
+      <rect x="672" y="149" width="14" height="1.8" fill="#94A3B8" rx="1"/>
+
+      <!-- Available badge phone -->
+      <rect x="601" y="162" width="52" height="8" fill="#6366F1" rx="4" opacity="0.15"/>
+      <rect x="601" y="162" width="52" height="8" fill="none" stroke="#6366F1" stroke-width="0.5" rx="4" opacity="0.5"/>
+      <circle cx="607" cy="166" r="2" fill="#34D399">
+        <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="611" y="169" font-family="Arial, sans-serif" font-size="5" fill="#818CF8">Disponible</text>
+
+      <!-- Name phone -->
+      <text x="601" y="183" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#F1F5F9">Ruben</text>
+      <text x="601" y="195" font-family="Georgia, serif" font-size="8.5" fill="#6366F1">Front-end Dev.</text>
+
+      <!-- Desc lines phone -->
+      <rect x="601" y="200" width="62" height="2.5" fill="#334155" rx="1"/>
+      <rect x="601" y="205" width="50" height="2.5" fill="#334155" rx="1"/>
+
+      <!-- Avatar phone (right) -->
+      <circle cx="672" cy="183" r="19" fill="url(#glowAccent)" opacity="0.35"/>
+      <circle cx="672" cy="183" r="16" fill="none" stroke="url(#btnGrad)" stroke-width="1"/>
+      <circle cx="672" cy="183" r="14.5" fill="#1E293B"/>
+      <circle cx="672" cy="178" r="6" fill="url(#avatarGrad)" opacity="0.9"/>
+      <ellipse cx="672" cy="192" rx="8.5" ry="4.5" fill="url(#avatarGrad)" opacity="0.7"/>
+      <circle cx="682" cy="170" r="3" fill="#0A0A14"/>
+      <circle cx="682" cy="170" r="2" fill="#34D399">
+        <animate attributeName="r" values="2;2.8;2" dur="2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- CTA phone -->
+      <rect x="601" y="212" width="75" height="13" fill="url(#btnGrad)" rx="6">
+        <animate attributeName="opacity" values="1;0.85;1" dur="3s" repeatCount="indefinite"/>
+      </rect>
+      <text x="616" y="221" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#FFFFFF">Ver proyectos &#x2192;</text>
+
+      <!-- Tech pills phone -->
+      <rect x="601" y="230" width="22" height="7" fill="#1E293B" rx="3"/>
+      <text x="605" y="236" font-family="Arial, sans-serif" font-size="4.5" fill="#06B6D4">React</text>
+      <rect x="626" y="230" width="24" height="7" fill="#1E293B" rx="3"/>
+      <text x="630" y="236" font-family="Arial, sans-serif" font-size="4.5" fill="#F59E0B">Next.js</text>
+      <rect x="653" y="230" width="18" height="7" fill="#1E293B" rx="3"/>
+      <text x="657" y="236" font-family="Arial, sans-serif" font-size="4.5" fill="#34D399">TS</text>
+
+      <line x1="600" y1="243" x2="690" y2="243" stroke="#1E293B" stroke-width="0.8"/>
+      <text x="601" y="252" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#64748B">PROYECTOS</text>
+
+      <!-- Project card 1 phone -->
+      <rect x="600" y="257" width="90" height="32" fill="#111827" rx="5"/>
+      <rect x="600" y="257" width="3.5" height="32" fill="url(#btnGrad)" rx="1.5"/>
+      <rect x="608" y="262" width="16" height="16" fill="#1E293B" rx="3"/>
+      <rect x="610" y="268.5" width="11" height="2.5" fill="#6366F1" rx="1"/>
+      <rect x="609.5" y="267" width="2.5" height="5.5" fill="#818CF8" rx="0.8"/>
+      <rect x="618.5" y="267" width="2.5" height="5.5" fill="#818CF8" rx="0.8"/>
+      <text x="628" y="268" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#F1F5F9">Workout App</text>
+      <rect x="628" y="271" width="46" height="2" fill="#334155" rx="1"/>
+      <rect x="628" y="275" width="36" height="2" fill="#1E293B" rx="1"/>
+      <rect x="628" y="279" width="24" height="6" fill="#6366F1" rx="3" opacity="0.2"/>
+      <text x="632" y="284" font-family="Arial, sans-serif" font-size="4" fill="#818CF8">Fitness</text>
+      <rect x="655" y="279" width="22" height="6" fill="#06B6D4" rx="3" opacity="0.15"/>
+      <text x="659" y="284" font-family="Arial, sans-serif" font-size="4" fill="#67E8F9">React</text>
+
+      <!-- Project card 2 phone -->
+      <rect x="600" y="294" width="90" height="32" fill="#111827" rx="5"/>
+      <rect x="600" y="294" width="3.5" height="32" fill="#F59E0B" rx="1.5"/>
+      <rect x="608" y="299" width="16" height="16" fill="#1E293B" rx="3"/>
+      <rect x="610" y="308" width="3" height="5" fill="#F59E0B" rx="0.8"/>
+      <rect x="614.5" y="305" width="3" height="8" fill="#FCD34D" rx="0.8"/>
+      <rect x="619" y="302" width="3" height="11" fill="#F59E0B" rx="0.8"/>
+      <text x="628" y="305" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#F1F5F9">Trainer Pro</text>
+      <rect x="628" y="308" width="50" height="2" fill="#334155" rx="1"/>
+      <rect x="628" y="312" width="38" height="2" fill="#1E293B" rx="1"/>
+      <rect x="628" y="316" width="34" height="6" fill="#F59E0B" rx="3" opacity="0.15"/>
+      <text x="632" y="321" font-family="Arial, sans-serif" font-size="4" fill="#FCD34D">Dashboard</text>
+      <rect x="665" y="316" width="24" height="6" fill="#EF4444" rx="3" opacity="0.15"/>
+      <text x="669" y="321" font-family="Arial, sans-serif" font-size="4" fill="#FCA5A5">Next</text>
+    </g>
+
+    <!-- Phone shine -->
+    <g clip-path="url(#phoneScreenClip)">
+      <rect x="595" y="135" width="28" height="240" fill="url(#shineGradient)" opacity="0">
+        <animate attributeName="y" values="135;335;135" dur="4s" repeatCount="indefinite" begin="2s"/>
+        <animate attributeName="opacity" values="0;0.5;0;0;0" dur="4s" repeatCount="indefinite" begin="2s"/>
+      </rect>
+    </g>
+
+    <!-- Home indicator -->
+    <rect x="627" y="340" width="36" height="3" fill="#334155" rx="1.5"/>
+  </g>
+
+  <!-- Connecting lines -->
+  <g opacity="0.2">
+    <path d="M482 240 Q530 190 590 215" fill="none" stroke="#6366F1" stroke-width="1" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" values="0;8" dur="1s" repeatCount="indefinite"/>
+    </path>
+    <path d="M475 275 Q535 315 590 285" fill="none" stroke="#06B6D4" stroke-width="1" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" values="0;8" dur="1s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Cursor -->
+  <g opacity="0.65">
+    <path d="M310 185 L310 205 L316 199 L322 212 L326 210 L320 197 L328 197 Z" fill="#F1F5F9">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 28,38; 55,8; 0,0" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0.3;0.65;0.3;0.65" dur="8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Badge Responsive -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0; 4,-7; 0,0" dur="4s" repeatCount="indefinite"/>
+    <rect x="333" y="398" width="134" height="26" fill="#0D0D1A" rx="13" opacity="0.95"/>
+    <rect x="333" y="398" width="134" height="26" fill="none" stroke="url(#btnGrad)" stroke-width="1" rx="13" opacity="0.7"/>
+    <text x="354" y="415" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#F1F5F9">&#x2736; Responsive Design</text>
+    <rect x="450" y="405" width="10" height="7" fill="none" stroke="#818CF8" stroke-width="0.8" rx="1"/>
+    <rect x="463" y="402" width="6" height="13" fill="none" stroke="#06B6D4" stroke-width="0.8" rx="1"/>
+  </g>
+
+  <!-- Decorative rings -->
+  <g opacity="0.08">
+    <ellipse cx="300" cy="215" rx="225" ry="145" fill="none" stroke="#6366F1" stroke-width="1">
+      <animate attributeName="rx" values="225;235;225" dur="8s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="645" cy="230" rx="92" ry="132" fill="none" stroke="#06B6D4" stroke-width="1">
+      <animate attributeName="rx" values="92;98;92" dur="6s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- Data dots -->
+  <g opacity="0.55">
+    <circle cx="225" cy="270" r="2" fill="#6366F1">
+      <animate attributeName="r" values="2;3;2" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="248" cy="270" r="2" fill="#6366F1">
+      <animate attributeName="r" values="2;3;2" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+    </circle>
+    <circle cx="271" cy="270" r="2" fill="#6366F1">
+      <animate attributeName="r" values="2;3;2" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+    </circle>
+  </g>
+</svg>
